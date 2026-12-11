@@ -34,7 +34,7 @@
   .bpx-card .t{grid-column:1/-1;border-top-width:1.5px;font-weight:720;font-size:clamp(22px,2.4vw,34px);font-variation-settings:"wdth" 62;line-height:1.05;min-height:1.6em}
   .bpx-card .t i{display:inline-block;width:.08em;height:.9em;background:#fff;margin-left:2px;vertical-align:-.1em;animation:bpxc .7s steps(1) infinite}
   @keyframes bpxc{50%{opacity:0}}
-  .bpx-fly{position:fixed;left:0;top:0;margin:0;z-index:101;pointer-events:none;transform-origin:0 0;object-fit:cover;box-shadow:0 30px 60px -30px rgba(10,30,60,.6)}
+  .bpx-fly{position:fixed;left:0;top:0;margin:0;z-index:101;pointer-events:none;transform-origin:50% 50%;object-fit:cover;box-shadow:0 30px 60px -30px rgba(10,30,60,.6)}
   html.bp-in body{visibility:hidden}
   html.bp-in .bpx,html.bp-in .bpx-fly{visibility:visible}`;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
@@ -68,7 +68,10 @@
     const step = (now) => { const k = Math.min(1, (now - t0) / dur); el.innerHTML = text.slice(0, Math.round(k * n)) + cur; if (k < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   }
-  const rectOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+  const boxOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
+  // boîte réelle de l'élément, sans sa rotation : getBoundingClientRect renvoie la boîte englobante, plus grande
+  const rectOf = (el) => { const r = el.getBoundingClientRect(), w = el.offsetWidth || r.width, h = el.offsetHeight || r.height;
+    return { x: r.left + r.width / 2 - w / 2, y: r.top + r.height / 2 - h / 2, w, h }; };
   // rectangle qui couvre l'écran en gardant le format 4:3 du plan
   function cover() { const w = innerWidth, h = innerHeight, s = Math.max(w / 4, h / 3) * 1.04; return { x: (w - 4 * s) / 2, y: (h - 3 * s) / 2, w: 4 * s, h: 3 * s }; }
   const tf = (r, rot = 0) => `translate(${r.x}px,${r.y}px) rotate(${rot}deg)`;
@@ -96,7 +99,7 @@
   // ---------- départ (accueil) : zoom sur le plan, puis tout s'efface et se redessine, puis changement de page
   function leave(a, info, href) {
     const src = a.closest('article')?.querySelector('.expvis') || null;
-    const from = src ? rectOf(src) : { x: innerWidth / 2 - 2, y: innerHeight / 2 - 1.5, w: 4, h: 3 };
+    const from = src ? boxOf(src) : { x: innerWidth / 2 - 2, y: innerHeight / 2 - 1.5, w: 4, h: 3 };
     const to = cover();
     const fly = new Image(); fly.className = 'bpx-fly'; fly.alt = '';
     fly.src = (src && src.querySelector('img') && src.querySelector('img').src) || info.img;   // le plan déjà affiché, donc déjà chargé
@@ -130,6 +133,8 @@
       const o = overlay(info, false);
       o.querySelectorAll('line').forEach(l => l.getAnimations().forEach(an => an.finish()));
       o.querySelectorAll('text').forEach(t => t.getAnimations().forEach(an => an.finish()));
+      // on attend les polices : sinon l'en-tête bouge après la mesure et l'image atterrit à côté de sa place
+      if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 600))]);
       const to = rectOf(fig), from = cover();
       const fly = new Image(); fly.className = 'bpx-fly'; fly.src = info.img; fly.alt = '';
       Object.assign(fly.style, { width: from.w + 'px', height: from.h + 'px', transform: tf(from), opacity: 0, filter: info.f || 'none' });
@@ -147,7 +152,16 @@
       // le texte de l'en-tête arrive juste après
       document.querySelectorAll('.ph > div > *').forEach((el, i) =>
         el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 560 + i * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
-      setTimeout(() => { fig.style.visibility = ''; fly.remove(); o.remove(); }, D + 360);
+      // à l'atterrissage : l'ombre de la vraie image arrive en douceur, puis on passe de l'une à l'autre sans saut
+      const shadow = getComputedStyle(fig).boxShadow;
+      fly.animate([{ boxShadow: shadow }], { duration: 300, delay: 160 + D - 220, fill: 'forwards' });
+      setTimeout(() => {
+        const now = rectOf(fig);
+        fig.style.visibility = '';
+        const moved = Math.abs(now.x - to.x) + Math.abs(now.y - to.y) > 1;
+        fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: moved ? 260 : 120, fill: 'forwards' }).finished.then(() => fly.remove());
+        o.remove();
+      }, 160 + D + 40);
     };
     if (fig.complete) go(); else { fig.addEventListener('load', go, { once: true }); fig.addEventListener('error', go, { once: true }); }
   }
