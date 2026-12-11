@@ -129,9 +129,9 @@
     sv.setAttribute('viewBox', '0 0 1200 900'); sv.setAttribute('aria-hidden', 'true');
     Object.assign(sv.style, { position: 'fixed', left: to.x + 'px', top: to.y + 'px', width: to.w + 'px', height: to.h + 'px', zIndex: 101, pointerEvents: 'none',
       overflow: 'visible', filter: info.f || 'none' });
-    sv.innerHTML = ps.map(d => `<path d="${d}" pathLength="1" fill="none" stroke="#c4daf0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('');
+    sv.innerHTML = '<g transform="translate(.5 .5)">' + ps.map(d => `<path d="${d}" pathLength="1" fill="none" stroke="#c4daf0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('') + '</g>';
     document.body.appendChild(sv);
-    const els = [...sv.children], n = els.length || 1;
+    const els = [...sv.querySelectorAll('path')], n = els.length || 1;
     els.forEach((p, i) => {
       const k = i / n, delay = t2 + Math.pow(k, .75) * DRAW * .72, dur = 180 + 260 * (1 - k);
       p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: dur, delay, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
@@ -169,7 +169,9 @@
       fly.style.opacity = 1;
       // 2. repli dans l'en-tête
       fly.animate([{ transform: tf(from), width: from.w + 'px', height: from.h + 'px' }, { transform: tf(to, -1.2), width: to.w + 'px', height: to.h + 'px' }], { duration: D, delay: 160, easing: E, fill: 'both' });
-      o.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: clipFor(to) }], { duration: D, delay: 160, easing: E, fill: 'forwards' });
+      // le fond se resserre un peu en dedans de l'image : l'image est penchée, sinon ses coins dépasseraient puis disparaîtraient d'un coup
+      const inner = { x: to.x + 14, y: to.y + 14, w: to.w - 28, h: to.h - 28 };
+      o.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }, { clipPath: clipFor(inner), opacity: 1, offset: .8 }, { clipPath: clipFor(inner), opacity: 0 }], { duration: D, delay: 160, easing: E, fill: 'forwards' });
       o.querySelector('.bpx-card').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: 80, fill: 'forwards' });
       // le texte de l'en-tête arrive juste après
       document.querySelectorAll('.ph > div > *').forEach((el, i) =>
