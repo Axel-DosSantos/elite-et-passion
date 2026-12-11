@@ -9,6 +9,8 @@
     'cloud-azure.html': { pl: 'PL. 02', t: 'Cloud Microsoft Azure', img: 'assets/img/bp-cloud.webp', bg: '#21518c', f: 'saturate(.95) brightness(1.06)' },
     'cybersecurite.html': { pl: 'PL. 03', t: 'Cybersécurité', img: 'assets/img/bp-cybersecurite.webp', bg: '#7d2716', f: 'grayscale(1) sepia(1) saturate(4.2) hue-rotate(-38deg) brightness(.78) contrast(1.1)' },
   };
+  // tracés principaux de chaque plan (repris des images, du plus long au plus court)
+  const PATHS = {"infrastructures.html":["M30 29 L1168 29 L1169 868 L30 869 L29 30","M1159 748 L1158 39 L41 39 L39 41 L39 858 L768 859","M574 228 L481 229 L479 231 L480 689 L669 688 L668 230","M824 228 L731 229 L729 231 L729 688 L918 689","M324 228 L419 230 L419 688 L231 689","M324 228 L231 229 L229 231 L230 689","M824 228 L919 230 L919 688","M239 748 L768 749","M168 240 L169 678","M248 251 L400 251 L401 284 L248 285 L247 252","M748 251 L900 251 L901 284 L748 285 L747 252","M248 299 L400 299 L401 332 L248 333 L247 300","M748 299 L900 299 L901 332 L748 333 L747 300","M248 347 L400 347 L401 380 L248 381 L247 348","M748 347 L900 347 L901 380 L748 381 L747 348","M248 395 L400 395 L401 428 L248 429 L247 396","M498 395 L650 395 L651 428 L498 429 L497 396","M748 395 L900 395 L901 428 L748 429 L747 396","M248 443 L400 443 L401 476 L248 477 L247 444","M498 443 L650 443 L651 476 L498 477 L497 444","M748 443 L900 443 L901 476 L748 477 L747 444","M248 491 L400 491 L401 524 L248 525 L247 492","M498 491 L650 491 L651 524 L498 525 L497 492","M748 491 L900 491 L901 524 L748 525 L747 492","M248 539 L400 539 L401 572 L248 573 L247 540","M498 539 L650 539 L651 572 L498 573 L497 540","M748 539 L900 539 L901 572 L748 573 L747 540","M248 587 L400 587 L401 620 L248 621 L247 588","M498 587 L650 587 L651 620 L498 621 L497 588","M748 587 L900 587 L901 620 L748 621 L747 588","M248 635 L400 635 L401 668 L248 669 L247 636","M498 635 L650 635 L651 668 L498 669 L497 636","M748 635 L900 635 L901 668 L748 669 L747 636","M1159 788 L1158 859 L880 859","M652 265 L650 251 L497 252 L498 285 L644 285","M639 299 L497 300 L498 333 L627 333","M879 788 L1158 789","M621 347 L497 348 L498 381 L610 382","M1159 748 L911 749","M768 749 L878 749","M769 788 L878 789","M769 858 L878 859","M759 139 L700 139 L685 178","M624 346 L651 348 L651 380 L612 382","M574 228 L665 230","M299 268 L380 268","M549 268 L630 268","M799 268 L880 268","M299 316 L380 316","M549 316 L630 316","M799 316 L880 316","M299 364 L380 364","M799 364 L880 364","M299 412 L380 412","M549 412 L630 412","M799 412 L880 412","M299 460 L380 460","M549 460 L630 460","M799 460 L880 460","M299 508 L380 508","M549 508 L630 508","M799 508 L880 508","M299 556 L380 556","M549 556 L630 556","M799 556 L880 556","M299 604 L380 604","M549 604 L630 604","M799 604 L880 604","M299 652 L380 652","M549 652 L630 652","M799 652 L880 652","M878 789 L879 858","M769 789 L769 858","M549 364 L615 364","M642 298 L651 300 L651 332 L630 333","M685 178 L668 224 L668 229","M223 229 L170 229","M223 689 L170 689","M229 740 L230 690","M919 740 L919 690","M1159 748 L1159 788","M768 749 L769 788","M878 749 L879 788","M665 231 L653 265","M639 299 L640 302 L629 332","M909 748 L880 749","M621 347 L622 352 L618 363","M616 365 L611 381"],"cloud-azure.html":["M30 29 L1168 29 L1169 868 L30 869 L29 30","M1159 748 L1158 39 L41 39 L39 41 L39 858 L768 859","M999 293 L1006 294 L1019 301 L1039 322 L1048 343 L1049 371 L1044 388 L1033 405 L1024 414 L1012 422 L991 429 L690 429 L678 426 L665 419 L652 407 L643 391 L639 372 L642 351 L648 338 L670 314 L670 297","M169 758 L528 759","M398 439 L162 439 L159 441 L159 558","M1159 788 L1158 859 L880 859","M470 438 L539 440 L539 698","M801 215 L812 201 L825 190 L846 178 L860 173 L891 169 L925 175 L943 183 L958 193 L969 203 L983 221 L994 244 L998 259 L998 291","M1159 748 L880 749","M879 788 L1158 789","M159 558 L398 559","M399 698 L161 699","M798 218 L778 211 L761 209 L737 212 L720 218 L702 230 L686 247 L674 270 L670 290","M878 749 L770 749 L769 788","M159 559 L160 699","M399 558 L399 698","M399 698 L538 699","M398 439 L399 558","M769 788 L878 789","M769 858 L878 859","M470 438 L400 439","M878 789 L879 858","M769 789 L769 858","M840 259 L828 243 L801 218","M159 750 L160 700","M539 750 L539 700","M1159 748 L1159 788","M878 749 L879 788","M672 293 L675 290 L678 292 L677 294 L673 294"],"cybersecurite.html":["M30 29 L1168 29 L1169 868 L30 869 L29 30","M1159 748 L1158 39 L41 39 L39 41 L39 858 L768 859","M475 547 L458 513 L448 369 L450 367 L561 324 L671 369 L660 515 L644 547 L629 570 L618 584 L595 607 L563 630 L558 631 L520 603 L497 579 L476 549","M758 312 L759 290 L757 288 L562 210 L554 211 L362 288 L360 290 L360 303 L379 539","M750 393 L751 405 L740 547 L722 587 L692 637 L659 679 L619 718 L574 751 L559 759 L526 738 L498 716 L449 666 L427 637 L409 608","M710 407 L715 340 L714 328 L562 267 L557 267 L404 329 L404 343 L419 533","M710 407 L700 532 L691 552 L671 588 L640 630 L610 660 L573 688 L559 695 L539 683 L514 664 L475 625 L453 596 L442 578","M509 517 L502 506 L497 490 L491 411 L494 407 L553 383 L563 382 L627 409 L620 499 L604 527 L582 552 L568 563 L558 567 L538 553 L523 538 L510 520","M1159 788 L1158 859 L880 859","M1159 748 L880 749","M879 788 L1158 789","M919 189 L860 189 L773 298 L759 313","M240 699 L300 699 L407 607","M939 329 L880 329 L753 388","M200 559 L264 559 L378 541","M878 749 L770 749 L769 788","M769 788 L878 789","M769 858 L878 859","M758 312 L756 319 L757 327 L752 387","M379 542 L379 549 L384 561 L408 606","M878 789 L879 858","M769 789 L769 858","M420 534 L441 576","M509 519 L476 547","M474 548 L442 576","M440 578 L409 605","M748 391 L711 408","M1159 748 L1159 788","M878 749 L879 788","M418 534 L380 540","M450 529 L422 534"]};
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const store = {
     get() { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } },
@@ -107,22 +109,42 @@
     document.body.appendChild(fly);
     if (src) src.style.visibility = 'hidden';
     const o = overlay(info, true);
-    const Z = 600, ER = 300, DR = 400, E = 'cubic-bezier(.7,0,.2,1)';
+    const Z = 600, E = 'cubic-bezier(.7,0,.2,1)';
     o.animate([{ clipPath: clipFor(from) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: Z, easing: E, fill: 'forwards' });
     fly.animate([{ transform: tf(from), width: from.w + 'px', height: from.h + 'px', filter: 'none' }, { transform: tf(to), width: to.w + 'px', height: to.h + 'px', filter: info.f || 'none' }],
       { duration: Z, easing: E, fill: 'forwards' });
     setTimeout(() => type(o.querySelector('.t'), info.t, 300), 260);
-    // effacement : le traceur passe de gauche à droite et gomme le plan et les cotes
-    const t1 = Z + 60;
-    fly.animate([{ clipPath: 'inset(0 0 0 0%)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: ER, delay: t1, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards', composite: 'replace' });
+    // 1. le traceur passe de gauche à droite et efface tout le plan
+    const t1 = Z + 60, ER = 380, EE = 'cubic-bezier(.45,0,.25,1)';
+    const erase = fly.animate([{ clipPath: 'inset(0 0 0 0%)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: ER, delay: t1, easing: EE, fill: 'forwards' });
     sweep({ x: 0, y: 0, w: innerWidth, h: innerHeight }, 1, ER, t1);
-    redrawLines(o, t1);
-    // retracé : retour de droite à gauche, tout se redessine
-    const t2 = t1 + ER + 40;
-    setTimeout(() => fly.animate([{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)' }], { duration: DR, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }), t2);
-    sweep({ x: 0, y: 0, w: innerWidth, h: innerHeight }, -1, DR, t2);
+    o.querySelectorAll('svg line, svg text').forEach(el => {
+      const x = el.getBBox ? el.getBBox().x : 0;
+      el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 60, delay: t1 + ER * Math.min(1, Math.max(0, x / innerWidth)), fill: 'forwards' });
+    });
+    // 2. les traits principaux se dessinent, les plus longs d'abord, comme à la main
+    const t2 = t1 + ER + 80, DRAW = 900;
+    const ps = PATHS[page(href)] || [];
+    const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    sv.setAttribute('viewBox', '0 0 1200 900'); sv.setAttribute('aria-hidden', 'true');
+    Object.assign(sv.style, { position: 'fixed', left: to.x + 'px', top: to.y + 'px', width: to.w + 'px', height: to.h + 'px', zIndex: 101, pointerEvents: 'none',
+      overflow: 'visible', filter: info.f || 'none' });
+    sv.innerHTML = ps.map(d => `<path d="${d}" pathLength="1" fill="none" stroke="#c4daf0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1" stroke-dashoffset="1"/>`).join('');
+    document.body.appendChild(sv);
+    const els = [...sv.children], n = els.length || 1;
+    els.forEach((p, i) => {
+      const k = i / n, delay = t2 + Math.pow(k, .75) * DRAW * .72, dur = 180 + 260 * (1 - k);
+      p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: dur, delay, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    });
+    // 3. le reste du plan (textes, détails) apparaît par-dessus les traits
+    const t3 = t2 + DRAW + 40, FI = 320;
+    setTimeout(() => {
+      erase.cancel();
+      fly.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FI, easing: 'ease-out', fill: 'both' });
+      sv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: FI, delay: FI * .6, fill: 'forwards' });
+    }, t3);
     store.set(page(href));
-    setTimeout(() => { location.href = href; }, t2 + DR + 80);
+    setTimeout(() => { location.href = href; }, t3 + FI + 120);
   }
 
   // ---------- arrivée (page d'expertise)
