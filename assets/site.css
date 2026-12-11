@@ -129,3 +129,84 @@ img{display:block;max-width:100%;height:auto}
 }
 @media (max-width:600px){.legal dl{grid-template-columns:1fr;gap:0} .legal dd{margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===================== Directions artistiques des pages d'expertise ===================== */
+body.t-infra{--acc:#f08a24;--hero:#121418;--hero-ink:#f2f3f4;--hero-soft:#a9afb8;--case:#0e1013;--plan:grayscale(1) sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(.78) contrast(1.12);
+  background:#1a1d22;color:#eef0f2;--ink:#c4c9d0;--graphite:#9aa1aa;--hair:rgba(255,255,255,.1)}
+body.t-cloud{--acc:#2a72d4;--hero:#dde6f1;--hero-ink:#10233d;--hero-soft:#3d5677;--case:#12305a;--plan:saturate(.95) brightness(1.06);
+  background:#e9eff6;color:#10233d;--ink:#2a3d57;--graphite:#4f6584;--hair:rgba(16,35,61,.14)}
+body.t-cyber{--acc:#e5402b;--hero:#0b0c0e;--hero-ink:#f2f3f4;--hero-soft:#9aa1aa;--case:#1b0a09;--plan:grayscale(1) sepia(1) saturate(4.2) hue-rotate(-38deg) brightness(.78) contrast(1.1);
+  background:#121417;color:#eef0f2;--ink:#c4c9d0;--graphite:#9aa1aa;--hair:rgba(255,255,255,.1)}
+
+body[class^="t-"] .ph{background:var(--hero);color:var(--hero-ink);overflow:hidden;isolation:isolate;padding-top:10vh;padding-bottom:10vh;min-height:min(88vh,820px)}
+body[class^="t-"] .ph .lead{color:var(--hero-soft)}
+body[class^="t-"] .ph .crumbs,body[class^="t-"] .ph .crumbs a{color:var(--hero-soft)}
+body[class^="t-"] .ph h1{color:var(--hero-ink)}
+body[class^="t-"] .ph h1::after{content:"";display:block;width:1.2em;height:.09em;background:var(--acc);margin-top:.18em}
+body[class^="t-"] .ph figure img{filter:var(--plan)}
+.ph-ghost{position:absolute;left:-.04em;bottom:-.2em;z-index:-1;font-family:var(--display);font-variation-settings:"wdth" 58;font-weight:800;font-size:clamp(180px,30vw,460px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px currentColor;opacity:.09;pointer-events:none;white-space:nowrap}
+
+/* Infrastructures : salle machine, baie de serveurs numérotée, voyants */
+.t-infra .top{background:rgba(21,24,28,.94);box-shadow:0 1px 0 #2c3138}
+.t-infra .top .mark,.t-infra .top .links a{color:#f2f3f4}
+.t-infra .top .links a.write{border-color:#f2f3f4}
+.t-infra .top .links a.write:hover{background:var(--acc);border-color:var(--acc);color:#15181c}
+.rack{position:absolute;right:clamp(10px,2vw,28px);top:0;bottom:0;width:clamp(70px,7vw,110px);z-index:-1;display:flex;flex-direction:column;border-left:2px solid #2c3138;border-right:2px solid #2c3138;padding:8px 0;opacity:.85}
+.rack span{flex:1;display:flex;align-items:center;gap:6px;border-bottom:1px solid #23272d;padding:0 8px;font-family:var(--display);font-variation-settings:"wdth" 80;font-size:11px;color:#5b616a}
+.rack b{width:6px;height:6px;border-radius:50%;background:#2f9e5b;box-shadow:0 0 6px #2f9e5b;animation:led 2.4s infinite}
+.rack span:nth-child(3n) b:first-of-type{background:var(--acc);box-shadow:0 0 6px var(--acc);animation-duration:1.3s}
+.rack span:nth-child(5n+2) b{animation-delay:.7s}
+@keyframes led{0%,100%{opacity:1}50%{opacity:.35}}
+.t-infra .ph figure img{box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
+
+/* Cloud : ciel clair, régions Azure européennes */
+.t-cloud .ph{background:radial-gradient(60% 70% at 78% 30%,#f4f8fc 0%,transparent 70%),radial-gradient(50% 60% at 15% 85%,#cbdaec 0%,transparent 70%),var(--hero)}
+.t-cloud .top{background:rgba(221,230,241,.92)}
+.t-cloud .ph::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#9fb6d3 1.2px,transparent 1.3px);background-size:26px 26px;-webkit-mask:linear-gradient(90deg,transparent 30%,#000 75%);mask:linear-gradient(90deg,transparent 30%,#000 75%);opacity:.7}
+.regions{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.regions span{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;gap:8px;font-family:var(--display);font-variation-settings:"wdth" 80;font-weight:620;font-size:13px;color:#3d5677;opacity:.75}
+.regions small{font-family:var(--text);font-style:italic;font-weight:400;font-size:13px;color:#6a809e}
+.regions i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px rgba(42,114,212,.15);animation:ping 3s infinite}
+.regions span:nth-child(2) i{animation-delay:.8s}.regions span:nth-child(3) i{animation-delay:1.6s}.regions span:nth-child(4) i{animation-delay:2.2s}
+@keyframes ping{0%,100%{box-shadow:0 0 0 4px rgba(42,114,212,.18)}50%{box-shadow:0 0 0 12px rgba(42,114,212,0)}}
+.t-cloud .ph figure img{box-shadow:0 40px 80px -30px rgba(16,35,61,.45)}
+
+/* Cybersécurité : périmètres de défense concentriques, tons d'alerte */
+.t-cyber .top{background:rgba(13,15,18,.94);box-shadow:0 1px 0 #24191a}
+.t-cyber .top .mark,.t-cyber .top .links a{color:#f2f3f4}
+.t-cyber .top .links a.write{border-color:#f2f3f4}
+.t-cyber .top .links a.write:hover{background:var(--acc);border-color:var(--acc)}
+.t-cyber .ph::before{content:"";position:absolute;inset:0;z-index:-2;background:repeating-linear-gradient(-45deg,rgba(229,64,43,.05) 0 14px,transparent 14px 28px)}
+.rings{position:absolute;right:-8vw;top:50%;width:min(70vw,900px);aspect-ratio:1;transform:translateY(-50%);z-index:-1;pointer-events:none}
+.rings i{position:absolute;inset:calc(var(--n,0)*12%);border:1.5px solid rgba(229,64,43,.28);border-radius:50%}
+.rings i:nth-child(1){--n:0;border-style:dashed}.rings i:nth-child(2){--n:1}.rings i:nth-child(3){--n:2;border-style:dashed}.rings i:nth-child(4){--n:3;border-color:rgba(229,64,43,.55)}
+.rings span{position:absolute;left:50%;top:calc(12% * (4 - var(--r)) + 2%);transform:translateX(-50%);font-family:var(--display);font-variation-settings:"wdth" 80;font-weight:620;font-size:12px;color:rgba(229,64,43,.75)}
+.t-cyber .ph figure img{box-shadow:0 0 0 1px rgba(229,64,43,.35),0 40px 80px -30px rgba(0,0,0,.9)}
+
+/* éléments communs, aux couleurs de la page */
+body[class^="t-"] .svc h3::before{content:"";display:inline-block;width:10px;height:10px;background:var(--acc);margin-right:12px;vertical-align:.12em}
+body[class^="t-"] .steps li::before{color:var(--acc)}
+body[class^="t-"] .case{background:var(--case)}
+body[class^="t-"] .was{text-decoration-color:var(--acc)}
+body[class^="t-"] .now{color:var(--acc)}
+body.t-cloud .now{color:#8fbaf0}
+body[class^="t-"] .cta .btn{background:var(--acc);color:#fff}
+.t-infra .cta .btn{color:#15181c}
+body[class^="t-"] .cta .btn:hover{background:var(--steel);color:var(--metal)}
+body[class^="t-"] .see a{text-decoration-color:var(--acc)}
+
+@media (max-width:900px){
+  body[class^="t-"] .ph{min-height:0}
+  .rack{width:46px;opacity:.5}.rack i{display:none}
+  .regions{display:none}
+  .rings{width:130vw;right:-60vw;opacity:.6}.rings span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rack b,.regions i{animation:none}}
+
+body.t-infra .foot,body.t-cyber .foot{color:#9aa1aa}
+body.t-infra .foot h2,body.t-cyber .foot h2,body.t-infra .foot .mark,body.t-cyber .foot .mark{color:#eef0f2}
+body.t-infra a,body.t-cyber a{color:#eef0f2}
+body.t-cloud a{color:#10233d}
+body[class^="t-"] .crumbs a{color:inherit}
+body.t-infra .blk,body.t-cyber .blk{border-top-color:rgba(255,255,255,.08)}
+body.t-cloud .top .links a.write:hover{background:var(--acc);border-color:var(--acc)}

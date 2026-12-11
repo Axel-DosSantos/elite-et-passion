@@ -5,9 +5,9 @@
   const KEY = 'ep-bp';
   const BLUE = '#21518c';
   const PAGES = {
-    'infrastructures.html': { pl: 'PL. 01', t: 'Infrastructures et production', img: 'assets/img/bp-infrastructures.webp' },
-    'cloud-azure.html': { pl: 'PL. 02', t: 'Cloud Microsoft Azure', img: 'assets/img/bp-cloud.webp' },
-    'cybersecurite.html': { pl: 'PL. 03', t: 'Cybersécurité', img: 'assets/img/bp-cybersecurite.webp' },
+    'infrastructures.html': { pl: 'PL. 01', t: 'Infrastructures et production', img: 'assets/img/bp-infrastructures.webp', bg: '#5b310a', f: 'grayscale(1) sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(.78) contrast(1.12)' },
+    'cloud-azure.html': { pl: 'PL. 02', t: 'Cloud Microsoft Azure', img: 'assets/img/bp-cloud.webp', bg: '#21518c', f: 'saturate(.95) brightness(1.06)' },
+    'cybersecurite.html': { pl: 'PL. 03', t: 'Cybersécurité', img: 'assets/img/bp-cybersecurite.webp', bg: '#7d2716', f: 'grayscale(1) sepia(1) saturate(4.2) hue-rotate(-38deg) brightness(.78) contrast(1.1)' },
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const store = {
@@ -41,7 +41,7 @@
 
   // overlay : quadrillage + cotes tracées + cartouche
   function overlay(info, typed) {
-    const o = document.createElement('div'); o.className = 'bpx'; o.setAttribute('aria-hidden', 'true');
+    const o = document.createElement('div'); o.className = 'bpx'; o.setAttribute('aria-hidden', 'true'); if (info.bg) o.style.backgroundColor = info.bg;
     const w = innerWidth, h = innerHeight, cx = w / 2, cy = h / 2;
     const L = (x1, y1, x2, y2, cls = '') => `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
     const m = Math.min(w, h) * .12;
@@ -106,7 +106,7 @@
     const o = overlay(info, true);
     const Z = 600, ER = 300, DR = 400, E = 'cubic-bezier(.7,0,.2,1)';
     o.animate([{ clipPath: clipFor(from) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: Z, easing: E, fill: 'forwards' });
-    fly.animate([{ transform: tf(from), width: from.w + 'px', height: from.h + 'px' }, { transform: tf(to), width: to.w + 'px', height: to.h + 'px' }],
+    fly.animate([{ transform: tf(from), width: from.w + 'px', height: from.h + 'px', filter: 'none' }, { transform: tf(to), width: to.w + 'px', height: to.h + 'px', filter: info.f || 'none' }],
       { duration: Z, easing: E, fill: 'forwards' });
     setTimeout(() => type(o.querySelector('.t'), info.t, 300), 260);
     // effacement : le traceur passe de gauche à droite et gomme le plan et les cotes
@@ -132,7 +132,7 @@
       o.querySelectorAll('text').forEach(t => t.getAnimations().forEach(an => an.finish()));
       const to = rectOf(fig), from = cover();
       const fly = new Image(); fly.className = 'bpx-fly'; fly.src = info.img; fly.alt = '';
-      Object.assign(fly.style, { width: from.w + 'px', height: from.h + 'px', transform: tf(from), opacity: 0 });
+      Object.assign(fly.style, { width: from.w + 'px', height: from.h + 'px', transform: tf(from), opacity: 0, filter: info.f || 'none' });
       document.body.appendChild(fly);
       document.documentElement.classList.remove('bp-in');
       if (fly.decode) await fly.decode().catch(() => {});
