@@ -117,12 +117,14 @@
         el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 400 + i * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
       // à l'atterrissage : l'ombre de la vraie image arrive en douceur, puis on passe de l'une à l'autre sans saut
       const shadow = getComputedStyle(fig).boxShadow;
-      fly.animate([{ boxShadow: shadow }], { duration: 300, delay: D - 220, fill: 'forwards' });
+      fly.animate([{ boxShadow: shadow }], { duration: 300, delay: D - 330, fill: 'forwards' });
       setTimeout(() => {
         const now = rectOf(fig);
         fig.style.visibility = '';
         const moved = Math.abs(now.x - to.x) + Math.abs(now.y - to.y) > 1;
-        fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: moved ? 260 : 120, fill: 'forwards' }).finished.then(() => fly.remove());
+        // même place, même ombre : on échange les deux dans la même image, sans fondu (un fondu montrait deux cartes superposées)
+        if (moved) fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(() => fly.remove());
+        else fly.remove();
         o.remove();
       }, D + 40);
     };
