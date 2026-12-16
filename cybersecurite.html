@@ -25,7 +25,7 @@
 <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/bp-transition.js?v=3b849d6b"></script>
-<link rel="stylesheet" href="assets/site.css?v=03821004">
+<link rel="stylesheet" href="assets/site.css?v=f7f45d01">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://www.elite-et-passion.fr/cybersecurite.html#service", "name": "Cybersécurité", "description": "Diagnostic de sécurité, sauvegardes protégées, gestion des accès, sensibilisation et plan de reprise, pour savoir redémarrer après une attaque.", "provider": {"@id": "https://www.elite-et-passion.fr/#entreprise"}, "areaServed": {"@type": "Country", "name": "France"}, "url": "https://www.elite-et-passion.fr/cybersecurite.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.elite-et-passion.fr/"}, {"@type": "ListItem", "position": 2, "name": "Expertises", "item": "https://www.elite-et-passion.fr/index.html#expertises"}, {"@type": "ListItem", "position": 3, "name": "Cybersécurité", "item": "https://www.elite-et-passion.fr/cybersecurite.html"}]}]}</script></head>
 <body class="t-cyber">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -56,7 +56,13 @@
   </section>
   <section class="audit-wrap" aria-labelledby="t-case">
     <div class="audit-head"><h2 class="d" id="t-case">Un cas type</h2><p>L'entreprise est imaginaire, la situation bien réelle.</p></div>
-    <p class="was">Un réseau ouvert, sans sauvegarde</p><p class="now">Protégés et prêts à repartir</p>
+    <div class="radar-grid">
+      <div class="radar-box"><svg class="radar" viewBox="-60 -10 540 440" role="img" aria-label="Niveau de protection sur six points, de 0 à 4. À l'audit : sauvegardes 0,5, plan de reprise 0. Six mois après : entre 3 et 4 partout."><g class="rings"><polygon points="210.0,172.5 242.5,191.2 242.5,228.8 210.0,247.5 177.5,228.8 177.5,191.2"/><polygon points="210.0,135.0 275.0,172.5 275.0,247.5 210.0,285.0 145.0,247.5 145.0,172.5"/><polygon points="210.0,97.5 307.4,153.8 307.4,266.2 210.0,322.5 112.6,266.3 112.6,153.8"/><polygon points="210.0,60.0 339.9,135.0 339.9,285.0 210.0,360.0 80.1,285.0 80.1,135.0"/><line x1="210" y1="210" x2="210.0" y2="60.0"/><line x1="210" y1="210" x2="339.9" y2="135.0"/><line x1="210" y1="210" x2="339.9" y2="285.0"/><line x1="210" y1="210" x2="210.0" y2="360.0"/><line x1="210" y1="210" x2="80.1" y2="285.0"/><line x1="210" y1="210" x2="80.1" y2="135.0"/></g><polygon class="rd-was" points="210.0,153.8 226.2,200.6 275.0,247.5 210.0,247.5 177.5,228.8 210.0,210.0"/><polygon class="rd-cur" points="210.0,153.8 226.2,200.6 275.0,247.5 210.0,247.5 177.5,228.8 210.0,210.0"/><g class="labs"><text x="210.0" y="36.9" text-anchor="middle">Comptes et accès</text><text x="364.3" y="125.9" text-anchor="start">Sauvegardes</text><text x="364.3" y="304.1" text-anchor="start">Postes et serveurs</text><text x="210.0" y="393.1" text-anchor="middle">Sensibilisation</text><text x="55.7" y="304.1" text-anchor="end">Détection</text><text x="55.7" y="125.9" text-anchor="end">Plan de reprise</text></g></svg><script type="application/json" id="rd-data">{"v": [[1.5, 0.5, 2, 1, 1, 0], [3.5, 4, 3.5, 3, 3, 3.5]], "c": 210, "r": 150}</script>
+        <div class="rd-tog" role="group" aria-label="Afficher le niveau"><button type="button" data-k="0" aria-pressed="true">À l'audit</button><button type="button" data-k="1" aria-pressed="false">Six mois après</button></div>
+      </div>
+      <div class="radar-txt"><p class="was">Un réseau ouvert, sans sauvegarde</p><p class="now">Protégés et prêts à repartir</p>
+        <p class="rd-note">Niveau de protection sur six points, de 0 à 4, tel que nous le mesurons pendant le diagnostic.</p></div>
+    </div>
     <div class="audit-scroll"><table class="audit"><caption>Extrait du rapport d'audit</caption>
       <thead><tr><th scope="col">Constat</th><th scope="col">Gravité</th><th scope="col">Ce que nous avons fait</th><th scope="col">Délai</th></tr></thead>
       <tbody><tr><td>Les sauvegardes sont accessibles depuis le réseau principal.</td><td class="lv lv-crit">Critique</td><td>Mise en place d'une sauvegarde isolée, impossible à chiffrer depuis le réseau.</td><td class="when">Semaine 1</td></tr><tr><td>La double authentification n'est pas généralisée.</td><td class="lv lv-haut">Élevée</td><td>Accès revus avec la DSI, double authentification pour tous les comptes.</td><td class="when">Semaine 3</td></tr><tr><td>Aucun plan de reprise écrit.</td><td class="lv lv-haut">Élevée</td><td>Plan rédigé, puis testé pour de vrai avec la direction.</td><td class="when">Mois 2</td></tr></tbody></table></div>
@@ -82,5 +88,6 @@
     <li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
   <div class="base"><span>Elite &amp; Passion, SARL à Évry-Courcouronnes</span><span>Conseil en infrastructures, cloud et cybersécurité</span></div>
 </footer>
+<script src="assets/exp.js?v=2302a497" defer></script>
 </body>
 </html>

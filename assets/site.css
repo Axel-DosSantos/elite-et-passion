@@ -280,3 +280,105 @@ body[class^="t-"] .see a{text-decoration-color:var(--acc)}
 @media (max-width:900px){body[class^="t-"] .ph{min-height:0}}
 /* cloud : le plan est à gauche sur l'accueil, il garde ce côté dans l'en-tête */
 @media (min-width:901px){body.t-cloud .ph figure{order:-1}}
+
+/* ===================== Infrastructures : élévation de baie ===================== */
+.rack-wrap{padding:10vh var(--pad);border-top:1px solid var(--hair)}
+.rack-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 60px;flex-wrap:wrap;margin-bottom:6vh}
+.rack-head h2{font-size:clamp(40px,4.4vw,68px)}
+.rack-head p{color:var(--graphite);max-width:30em}
+.rack-grid{display:grid;grid-template-columns:minmax(260px,.75fr) minmax(0,1.6fr);gap:clamp(28px,4vw,70px);align-items:start}
+.elev{position:sticky;top:110px;margin:0}
+.cab{--U:24px;position:relative;display:grid;grid-template-columns:30px 1fr;border:2px solid var(--steel);padding:12px 56px 12px 6px;background:rgba(255,255,255,.28);transition:box-shadow .3s,border-color .3s}
+.cab::before,.cab::after{content:"";position:absolute;left:-2px;right:-2px;height:14px;border:2px solid var(--steel)}
+.cab::before{top:-16px;border-bottom:0}.cab::after{bottom:-16px;border-top:0}
+.uscale{display:grid;grid-auto-rows:var(--U);font-family:var(--display);font-variation-settings:"wdth" 80;font-size:11px;color:var(--graphite)}
+.uscale i{font-style:normal;display:flex;align-items:center;border-top:1px solid rgba(21,24,28,.15)}
+.eqs{display:grid;grid-auto-rows:var(--U);border-left:1.5px solid var(--steel);border-right:1.5px solid var(--steel)}
+.eq{grid-row:span var(--u);position:relative;margin:2px 6px;border:1.5px solid var(--steel);display:flex;align-items:center;padding:0 10px;transition:background .25s,border-color .25s,transform .25s}
+.eq-n{font-size:13px;font-style:italic;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(205,209,214,.9);padding:0 4px;position:relative;z-index:1}
+.eq-empty{border:0;border-top:1px dashed rgba(21,24,28,.2);margin:0 6px}
+.k-ports{background:repeating-linear-gradient(90deg,transparent 0 46%,rgba(21,24,28,.5) 46% 47%,transparent 47% 100%)}
+.k-ports::after{content:"";position:absolute;right:10px;top:50%;width:44%;height:8px;transform:translateY(-50%);background:repeating-linear-gradient(90deg,var(--steel) 0 7px,transparent 7px 11px)}
+.k-vent::after{content:"";position:absolute;right:10px;top:6px;bottom:6px;width:40%;background:repeating-linear-gradient(90deg,rgba(21,24,28,.55) 0 2px,transparent 2px 7px)}
+.k-disks::after{content:"";position:absolute;right:10px;top:5px;bottom:5px;width:46%;background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(21,24,28,.6) 3px 4.5px,transparent 4.5px 22px),linear-gradient(rgba(21,24,28,.55),rgba(21,24,28,.55)) center/100% 1.5px no-repeat}
+.k-screen::after{content:"";position:absolute;right:10px;top:4px;bottom:4px;width:30%;border:1.5px solid var(--steel)}
+.eq-r{position:absolute;right:-50px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:1.5px solid var(--steel);border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-variation-settings:"wdth" 80;font-weight:650;font-size:13px;background:var(--metal,#cdd1d6);transition:background .25s,color .25s,border-color .25s}
+.eq-r::before{content:"";position:absolute;right:100%;top:50%;width:16px;border-top:1.5px solid var(--steel)}
+.cab-r{position:absolute;right:6px;top:-12px;transform:translateY(-50%);width:26px;height:26px;border:1.5px solid var(--steel);border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:650;font-size:13px;background:#cdd1d6;z-index:2;transition:background .25s,color .25s}
+.elev figcaption{margin-top:30px;font-style:italic;font-size:15px;color:var(--graphite)}
+.eq.on{background-color:rgba(196,95,18,.16);border-color:var(--acc);transform:translateX(4px)}
+.eq.on .eq-r,.cab.on .cab-r{background:var(--acc);border-color:var(--acc);color:#fff}
+.cab.on{border-color:var(--acc);box-shadow:0 0 0 4px rgba(196,95,18,.18)}
+.nomen tbody tr{cursor:default}
+.nomen tbody tr.on{background:rgba(196,95,18,.1)}
+.nomen tbody tr.on .rep span{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* ===================== Cloud : diagramme de Gantt ===================== */
+.gantt-wrap{padding:10vh var(--pad);border-top:1px solid var(--hair)}
+.g-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 60px;flex-wrap:wrap}
+.g-head h2{font-size:clamp(40px,4.4vw,68px)}
+.g-head p{color:var(--graphite);max-width:32em}
+.g-legend{list-style:none;display:flex;flex-wrap:wrap;gap:8px 24px;margin:5vh 0 22px;font-size:15px;color:var(--graphite)}
+.g-legend li{display:flex;align-items:center;gap:8px}.g-legend i{width:22px;height:10px;border-radius:99px}
+.g-bar.p1,.g-legend .p1 i{background:#8fb5e6}.g-bar.p2,.g-legend .p2 i{background:#5a92dc}.g-bar.p3,.g-legend .p3 i{background:#2a72d4}
+.g-bar.p4,.g-legend .p4 i{background:repeating-linear-gradient(-45deg,#2a72d4 0 6px,#7fb2ee 6px 12px)}
+.g-scroll{overflow-x:auto;background:#fff;border-radius:18px;padding:22px 26px 18px;box-shadow:0 20px 50px -30px rgba(16,35,61,.4)}
+.gchart{min-width:820px}
+.g-row{display:grid;grid-template-columns:270px 1fr;align-items:center;min-height:52px;border-top:1px solid #edf1f6}
+.g-row:first-child,.g-mrow{border-top:0}
+.g-lab{padding-right:18px}.g-lab b{display:block;font-family:var(--display);font-variation-settings:"wdth" 74;font-weight:650;font-size:16px;line-height:1.15;color:#10233d}
+.g-lab small{font-size:13px;color:#6f7f95;font-style:italic}
+.g-track{position:relative;height:100%;min-height:52px;background:repeating-linear-gradient(90deg,#e4ebf4 0 1px,transparent 1px calc(100% / 6));background-size:calc(100% + 1px) 100%}
+.g-months .g-track{display:grid;grid-template-columns:repeat(6,1fr);background:none;min-height:34px}
+.g-months span{font-family:var(--display);font-variation-settings:"wdth" 80;font-weight:650;font-size:14px;color:#6f7f95;padding-left:8px;border-left:1px solid #e4ebf4;align-self:end;padding-bottom:6px}
+.g-bar{position:absolute;top:50%;height:18px;margin-top:-9px;left:calc(var(--a) / 6 * 100%);width:calc((var(--b) - var(--a)) / 6 * 100%);border-radius:99px;transform-origin:left;transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .2s;transition-delay:calc(var(--i, 0) * 90ms)}
+.g-row .g-bar{transition-delay:calc(var(--i) * 90ms)}
+.gchart.in .g-bar{transform:none}
+.g-row:hover .g-bar{filter:brightness(1.12)}
+.g-row:hover .g-lab b{color:var(--acc)}
+.p4.g-bar::after{content:"";position:absolute;right:-12px;top:50%;border:7px solid transparent;border-left:10px solid #2a72d4;transform:translateY(-50%)}
+.g-mrow{min-height:70px}
+.g-ms{position:absolute;left:calc(var(--a) / 6 * 100%);top:0;bottom:0}
+.g-ms::before{content:"";position:absolute;left:0;bottom:44px;height:calc(var(--rows-h, 470px));border-left:2px dashed rgba(42,114,212,.55);opacity:0;transition:opacity .6s .9s}
+.gchart.in .g-ms::before{opacity:1}
+.g-ms i{position:absolute;left:-8px;bottom:30px;width:16px;height:16px;background:#10233d;transform:rotate(45deg) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1) 1s}
+.gchart.in .g-ms i{transform:rotate(45deg) scale(1)}
+.g-ms span{position:absolute;left:-12px;bottom:0;white-space:nowrap;font-family:var(--display);font-variation-settings:"wdth" 74;font-weight:650;font-size:14px;color:#10233d}
+.g-ms:last-child span{left:auto;right:-12px}
+.cost-fig{margin:6vh 0 0;max-width:900px}
+.cost{width:100%;height:auto;overflow:visible}
+.cost .grid line{stroke:rgba(255,255,255,.12)}.cost .grid text{fill:#a9c1e0;font-size:13px;font-family:var(--display);font-variation-settings:"wdth" 80}
+.cost .base{stroke:#a9c1e0;stroke-dasharray:4 6}
+.cost .ln{fill:none;stroke:#8fbaf0;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)}
+.cost .area{fill:rgba(143,186,240,.14);opacity:0;transition:opacity .8s 1.2s}
+.cost .pts circle{fill:#fff;opacity:0;transition:opacity .4s 1.6s}
+.cost .ann{fill:#fff;font-size:14px;font-family:var(--display);font-variation-settings:"wdth" 74;font-weight:650;opacity:0;transition:opacity .4s 1.7s}
+.cost-fig.in .ln{stroke-dashoffset:0}.cost-fig.in .area,.cost-fig.in .pts circle,.cost-fig.in .ann{opacity:1}
+.cost-fig figcaption{margin-top:12px;color:#a9c1e0;font-style:italic;font-size:15px}
+
+/* ===================== Cybersécurité : radar de protection ===================== */
+.radar-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,70px);align-items:center;margin-top:4vh}
+.radar{width:100%;max-width:560px;height:auto;display:block;overflow:visible}
+.radar .rings polygon{fill:none;stroke:rgba(21,24,28,.14)}.radar .rings line{stroke:rgba(21,24,28,.14)}
+.radar .labs text{font-family:var(--display);font-variation-settings:"wdth" 74;font-weight:650;font-size:15px;fill:var(--steel)}
+.rd-was{fill:none;stroke:#8d949e;stroke-width:1.5;stroke-dasharray:5 5;opacity:0;transition:opacity .4s}
+.radar.after .rd-was{opacity:1}
+.rd-cur{fill:rgba(200,50,31,.16);stroke:var(--acc);stroke-width:2.5;stroke-linejoin:round}
+.rd-tog{display:inline-flex;margin-top:18px;border:1.5px solid var(--steel);border-radius:99px;padding:3px}
+.rd-tog button{font:inherit;font-size:16px;border:0;background:none;padding:8px 18px;border-radius:99px;cursor:pointer;color:var(--steel)}
+.rd-tog button[aria-pressed="true"]{background:var(--steel);color:#fff}
+.rd-tog button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.radar-txt .now{margin-top:6px}
+.rd-note{margin-top:22px;color:var(--graphite);max-width:26em}
+
+@media (max-width:900px){
+  .rack-grid{grid-template-columns:1fr}.elev{position:static;max-width:420px}
+  .radar-grid{grid-template-columns:1fr}
+  .g-scroll{margin:0 calc(var(--pad) * -1);border-radius:0;padding:18px var(--pad)}
+}
+@media (prefers-reduced-motion:reduce){.g-bar,.cost .ln,.cost .area,.cost .pts circle,.cost .ann,.g-ms i,.g-ms::before{transition:none}}
+@media (max-width:900px){
+  .g-row{grid-template-columns:170px 1fr}.gchart{min-width:700px}
+  .cost-fig{overflow-x:auto;margin-left:calc(var(--pad) * -1);margin-right:calc(var(--pad) * -1);padding:0 var(--pad)}.cost{min-width:640px}
+  .radar .labs text{font-size:19px}
+}

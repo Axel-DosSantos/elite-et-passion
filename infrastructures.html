@@ -25,7 +25,7 @@
 <link rel="preload" href="assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <script src="assets/bp-transition.js?v=3b849d6b"></script>
-<link rel="stylesheet" href="assets/site.css?v=03821004">
+<link rel="stylesheet" href="assets/site.css?v=f7f45d01">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://www.elite-et-passion.fr/infrastructures.html#service", "name": "Infrastructures et production", "description": "Audit, serveurs, réseau, postes de travail, sauvegardes et supervision. Nous concevons et faisons évoluer l'infrastructure de votre entreprise.", "provider": {"@id": "https://www.elite-et-passion.fr/#entreprise"}, "areaServed": {"@type": "Country", "name": "France"}, "url": "https://www.elite-et-passion.fr/infrastructures.html"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.elite-et-passion.fr/"}, {"@type": "ListItem", "position": 2, "name": "Expertises", "item": "https://www.elite-et-passion.fr/index.html#expertises"}, {"@type": "ListItem", "position": 3, "name": "Infrastructures", "item": "https://www.elite-et-passion.fr/infrastructures.html"}]}]}</script></head>
 <body class="t-infra">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -41,9 +41,15 @@
     <figure><img src="assets/img/bp-infrastructures.webp?v=39b2d2a8" width="1200" height="900" alt="Plan technique stylisé : infrastructures"></figure>
   </header>
 
-  <section class="blk blk-nomen" aria-labelledby="t-svc">
-    <div class="side"><h2 class="d" id="t-svc">Nomenclature</h2><p>Ce que comprend une mission d'infrastructure, poste par poste.</p></div>
-    <table class="nomen"><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Ce que nous faisons</th></tr></thead><tbody><tr><td class="rep"><span>1</span></td><th scope="row">Audit de l'existant</th><td>Inventaire des serveurs, du réseau et des équipements, avec la liste des risques classés par urgence.</td></tr><tr><td class="rep"><span>2</span></td><th scope="row">Serveurs et virtualisation</th><td>Dimensionnement, installation et mise à jour des serveurs, en environnement Windows ou Linux.</td></tr><tr><td class="rep"><span>3</span></td><th scope="row">Réseau</th><td>Câblage, Wi-Fi, accès à distance sécurisé et séparation des réseaux sensibles.</td></tr><tr><td class="rep"><span>4</span></td><th scope="row">Postes de travail</th><td>Déploiement, inventaire du parc et procédures pour l'arrivée ou le départ d'un collaborateur.</td></tr><tr><td class="rep"><span>5</span></td><th scope="row">Sauvegardes</th><td>Plan de sauvegarde adapté à vos données, avec des restaurations testées régulièrement.</td></tr><tr><td class="rep"><span>6</span></td><th scope="row">Supervision</th><td>Alertes sur l'espace disque, la charge et les services, pour agir avant la panne.</td></tr></tbody></table>
+  <section class="rack-wrap" aria-labelledby="t-svc">
+    <div class="rack-head"><h2 class="d" id="t-svc">Nomenclature</h2><p>Ce que comprend une mission d'infrastructure, poste par poste. Survolez une ligne pour la retrouver dans la baie.</p></div>
+    <div class="rack-grid">
+      <figure class="elev" aria-hidden="true">
+        <div class="cab" data-r="1"><div class="uscale"><i>20</i><i>19</i><i>18</i><i>17</i><i>16</i><i>15</i><i>14</i><i>13</i><i>12</i><i>11</i><i>10</i><i>9</i><i>8</i><i>7</i><i>6</i><i>5</i><i>4</i><i>3</i><i>2</i><i>1</i></div><div class="eqs"><div class="eq k-ports" style="--u:1" data-r="4"><span class="eq-n">Panneau de brassage, vers les postes</span><span class="eq-r">4</span></div><div class="eq k-plain" style="--u:1" data-r="3"><span class="eq-n">Pare-feu</span><span class="eq-r">3</span></div><div class="eq k-ports" style="--u:2" data-r="3"><span class="eq-n">Commutateurs</span><span class="eq-r">3</span></div><div class="eq eq-empty" style="--u:1"></div><div class="eq k-screen" style="--u:1" data-r="6"><span class="eq-n">Console de supervision</span><span class="eq-r">6</span></div><div class="eq k-vent" style="--u:2" data-r="2"><span class="eq-n">Serveur hôte A</span><span class="eq-r">2</span></div><div class="eq k-vent" style="--u:2" data-r="2"><span class="eq-n">Serveur hôte B</span><span class="eq-r">2</span></div><div class="eq k-disks" style="--u:3" data-r="2"><span class="eq-n">Baie de stockage</span><span class="eq-r">2</span></div><div class="eq eq-empty" style="--u:1"></div><div class="eq k-disks" style="--u:2" data-r="5"><span class="eq-n">Sauvegarde isolée</span><span class="eq-r">5</span></div><div class="eq eq-empty" style="--u:1"></div><div class="eq k-vent" style="--u:3"><span class="eq-n">Onduleur</span></div></div><span class="cab-r">1</span></div>
+        <figcaption>Élévation de baie, vue de face. Repère 1 : toute la baie est inventoriée.</figcaption>
+      </figure>
+      <table class="nomen"><thead><tr><th scope="col">Rep.</th><th scope="col">Désignation</th><th scope="col">Ce que nous faisons</th></tr></thead><tbody><tr data-r="1" tabindex="0"><td class="rep"><span>1</span></td><th scope="row">Audit de l'existant</th><td>Inventaire des serveurs, du réseau et des équipements, avec la liste des risques classés par urgence.</td></tr><tr data-r="2" tabindex="0"><td class="rep"><span>2</span></td><th scope="row">Serveurs et virtualisation</th><td>Dimensionnement, installation et mise à jour des serveurs, en environnement Windows ou Linux.</td></tr><tr data-r="3" tabindex="0"><td class="rep"><span>3</span></td><th scope="row">Réseau</th><td>Câblage, Wi-Fi, accès à distance sécurisé et séparation des réseaux sensibles.</td></tr><tr data-r="4" tabindex="0"><td class="rep"><span>4</span></td><th scope="row">Postes de travail</th><td>Déploiement, inventaire du parc et procédures pour l'arrivée ou le départ d'un collaborateur.</td></tr><tr data-r="5" tabindex="0"><td class="rep"><span>5</span></td><th scope="row">Sauvegardes</th><td>Plan de sauvegarde adapté à vos données, avec des restaurations testées régulièrement.</td></tr><tr data-r="6" tabindex="0"><td class="rep"><span>6</span></td><th scope="row">Supervision</th><td>Alertes sur l'espace disque, la charge et les services, pour agir avant la panne.</td></tr></tbody></table>
+    </div>
   </section>
   <section class="cote-wrap" aria-labelledby="t-steps">
     <h2 class="d" id="t-steps">Déroulé d'une mission</h2>
@@ -79,5 +85,6 @@
     <li><a href="confidentialite.html">Confidentialité</a></li></ul></div>
   <div class="base"><span>Elite &amp; Passion, SARL à Évry-Courcouronnes</span><span>Conseil en infrastructures, cloud et cybersécurité</span></div>
 </footer>
+<script src="assets/exp.js?v=2302a497" defer></script>
 </body>
 </html>
