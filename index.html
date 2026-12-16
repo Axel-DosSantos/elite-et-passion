@@ -674,7 +674,8 @@ function blueprint(kind){
   txt('ELITE & PASSION',bx+125,by+28,18);txt(pl,bx+16,by+28,18);txt(tt,bx+125,by+78,24);txt('ÉCH. 1:50',bx+16,by+78,16,soft);
   return c.toDataURL('image/png');
 }
-$$('img[data-bp]').forEach(img=>img.src=blueprint(img.dataset.bp));
+// le plan cloud est un dessin plus détaillé, fourni en image ; les deux autres sont dessinés ici
+$$('img[data-bp]').forEach(img=>img.src=img.dataset.bp==='plan'?'assets/img/bp-cloud.webp':blueprint(img.dataset.bp));
 
 // ---------- défilement fluide
 let lenis=null;
