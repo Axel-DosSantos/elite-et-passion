@@ -278,3 +278,5 @@ body.t-cloud .case-split a{color:#fff}
 body[class^="t-"] .cta .btn:hover{background:var(--steel);border-color:var(--steel);color:var(--metal)}
 body[class^="t-"] .see a{text-decoration-color:var(--acc)}
 @media (max-width:900px){body[class^="t-"] .ph{min-height:0}}
+/* cloud : le plan est à gauche sur l'accueil, il garde ce côté dans l'en-tête */
+@media (min-width:901px){body.t-cloud .ph figure{order:-1}}
