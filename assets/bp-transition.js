@@ -33,7 +33,7 @@
   // fond : la feuille quadrillée, à la couleur du plan
   function overlay(info) {
     const o = document.createElement('div'); o.className = 'bpx'; o.setAttribute('aria-hidden', 'true'); if (info.bg) o.style.backgroundColor = info.bg;
-    document.body.appendChild(o);
+    (document.body || document.documentElement).appendChild(o);
     return o;
   }
   const boxOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; };
@@ -91,45 +91,40 @@
       full.animate([{ opacity: 0 }, { opacity: 1 }], { duration: FI, easing: 'ease-out', fill: 'both' });
     }, t3);
     store.set(page(href));
-    setTimeout(() => { location.href = href; }, t3 + FI + 140);
+    setTimeout(() => { location.href = href; }, t3 + FI - 60);
   }
 
   // ---------- arrivée (page d'expertise)
-  function arrive(info) {
+  function arrive(info, pre) {
     const fig = document.querySelector('.ph figure img');
-    if (!fig) { document.documentElement.classList.remove('bp-in'); return; }
+    if (!fig) { pre.o.remove(); pre.fly.remove(); document.documentElement.classList.remove('bp-in'); return; }
     const go = async () => {
-      const o = overlay(info);
-      // on attend les polices : sinon l'en-tête bouge après la mesure et l'image atterrit à côté de sa place
-      if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 600))]);
+      const { o, fly } = pre;
+      // les polices sont déjà en cache depuis la page précédente : attente très courte, au cas où
+      if (document.fonts && document.fonts.status !== 'loaded') await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 200))]);
       const to = rectOf(fig), from = cover();
-      const fly = new Image(); fly.className = 'bpx-fly'; fly.src = info.img; fly.alt = '';
-      Object.assign(fly.style, { width: from.w + 'px', height: from.h + 'px', transform: tf(from), opacity: 0, filter: info.f || 'none' });
-      document.body.appendChild(fly);
-      document.documentElement.classList.remove('bp-in');
-      if (fly.decode) await fly.decode().catch(() => {});
       fig.style.visibility = 'hidden';
       document.documentElement.classList.remove('bp-in');
-      const P = 0, D = 820, E = 'cubic-bezier(.65,0,.15,1)';
-      fly.style.opacity = 1;
+      // départ immédiat, avec une courbe qui démarre franchement : pas de temps mort après le chargement
+      const D = 820, E = 'cubic-bezier(.4,0,.15,1)';
       // il rétrécit jusqu'à sa place dans l'en-tête
-      fly.animate([{ transform: tf(from), width: from.w + 'px', height: from.h + 'px' }, { transform: tf(to, -1.2), width: to.w + 'px', height: to.h + 'px' }], { duration: D, delay: 160, easing: E, fill: 'both' });
+      fly.animate([{ transform: tf(from), width: from.w + 'px', height: from.h + 'px' }, { transform: tf(to, -1.2), width: to.w + 'px', height: to.h + 'px' }], { duration: D, easing: E, fill: 'both' });
       // le fond se resserre un peu en dedans de l'image : l'image est penchée, sinon ses coins dépasseraient puis disparaîtraient d'un coup
       const inner = { x: to.x + 14, y: to.y + 14, w: to.w - 28, h: to.h - 28 };
-      o.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }, { clipPath: clipFor(inner), opacity: 1, offset: .8 }, { clipPath: clipFor(inner), opacity: 0 }], { duration: D, delay: 160, easing: E, fill: 'forwards' });
+      o.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }, { clipPath: clipFor(inner), opacity: 1, offset: .8 }, { clipPath: clipFor(inner), opacity: 0 }], { duration: D, easing: E, fill: 'forwards' });
       // le texte de l'en-tête arrive juste après
       document.querySelectorAll('.ph > div > *').forEach((el, i) =>
-        el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 560 + i * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
+        el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 400 + i * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
       // à l'atterrissage : l'ombre de la vraie image arrive en douceur, puis on passe de l'une à l'autre sans saut
       const shadow = getComputedStyle(fig).boxShadow;
-      fly.animate([{ boxShadow: shadow }], { duration: 300, delay: 160 + D - 220, fill: 'forwards' });
+      fly.animate([{ boxShadow: shadow }], { duration: 300, delay: D - 220, fill: 'forwards' });
       setTimeout(() => {
         const now = rectOf(fig);
         fig.style.visibility = '';
         const moved = Math.abs(now.x - to.x) + Math.abs(now.y - to.y) > 1;
         fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: moved ? 260 : 120, fill: 'forwards' }).finished.then(() => fly.remove());
         o.remove();
-      }, 160 + D + 40);
+      }, D + 40);
     };
     if (fig.complete) go(); else { fig.addEventListener('load', go, { once: true }); fig.addEventListener('error', go, { once: true }); }
   }
@@ -139,7 +134,12 @@
   if (flag && PAGES[here] && flag === here && !reduce) {
     store.del();
     document.documentElement.classList.add('bp-in');
-    const start = () => arrive(PAGES[here]);
+    const info = PAGES[here], o = overlay(info), c = cover();
+    const fly = new Image(); fly.className = 'bpx-fly'; fly.src = info.img; fly.alt = '';
+    Object.assign(fly.style, { width: c.w + 'px', height: c.h + 'px', transform: tf(c), filter: info.f || 'none' });
+    document.documentElement.appendChild(fly);
+    const pre = { o, fly };
+    const start = () => { document.body.append(o, fly); arrive(info, pre); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
     setTimeout(() => document.documentElement.classList.remove('bp-in'), 2500);   // filet de sécurité
   } else if (flag) store.del();
