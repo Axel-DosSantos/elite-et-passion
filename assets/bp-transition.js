@@ -43,6 +43,8 @@
   // rectangle qui couvre l'écran en gardant le format 4:3 du plan
   function cover() { const w = innerWidth, h = innerHeight, s = Math.max(w / 4, h / 3) * 1.04; return { x: (w - 4 * s) / 2, y: (h - 3 * s) / 2, w: 4 * s, h: 3 * s }; }
   const tf = (r, rot = 0) => `translate(${r.x}px,${r.y}px) rotate(${rot}deg)`;
+  // place une boîte de taille « base » sur le rectangle r, uniquement par transform : l'animation tourne sur le compositeur, sans à-coups
+  const fit = (r, base, rot = 0) => `translate(${r.x + r.w / 2 - base.w / 2}px,${r.y + r.h / 2 - base.h / 2}px) scale(${r.w / base.w},${r.h / base.h}) rotate(${rot}deg)`;
   const clipFor = (r) => `inset(${Math.max(0, r.y)}px ${Math.max(0, innerWidth - r.x - r.w)}px ${Math.max(0, innerHeight - r.y - r.h)}px ${Math.max(0, r.x)}px round 6px)`;
 
   // ---------- départ : le plan grandit, devient une feuille vierge, le dessin se trace, puis on change de page
@@ -56,15 +58,14 @@
     const blank = new Image(); blank.src = info.blank; blank.alt = '';
     const full = new Image(); full.alt = ''; full.src = (src && src.querySelector('img') && src.querySelector('img').src) || info.img;
     fly.append(blank, full);
-    Object.assign(fly.style, { width: from.w + 'px', height: from.h + 'px', transform: tf(from) });
+    Object.assign(fly.style, { width: to.w + 'px', height: to.h + 'px', transform: fit(from, to), willChange: 'transform' });
     document.body.appendChild(fly);
     if (src) src.style.visibility = 'hidden';
 
     // 1. il grandit jusqu'à couvrir l'écran ; en route, le dessin s'efface et il ne reste que la feuille
     const G = 720, E = 'cubic-bezier(.7,0,.2,1)';
     o.animate([{ clipPath: clipFor(from) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: G, easing: E, fill: 'forwards' });
-    fly.animate([{ transform: tf(from), width: from.w + 'px', height: from.h + 'px', filter: 'none' }, { transform: tf(to), width: to.w + 'px', height: to.h + 'px', filter: info.f || 'none' }],
-      { duration: G, easing: E, fill: 'forwards' });
+    fly.animate([{ transform: fit(from, to), filter: 'none' }, { transform: fit(to, to), filter: info.f || 'none' }], { duration: G, easing: E, fill: 'forwards' });
     full.animate([{ opacity: 1 }, { opacity: 1, offset: .3 }, { opacity: 0 }], { duration: G, easing: 'ease-in', fill: 'forwards' });
 
     // 2. sur la feuille, les traits se dessinent : les grandes lignes d'abord, puis les détails
@@ -104,29 +105,27 @@
       if (document.fonts && document.fonts.status !== 'loaded') await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 200))]);
       const to = rectOf(fig), from = cover();
       fig.style.visibility = 'hidden';
+      fig.style.willChange = 'transform';   // même mode de rendu que la copie animée : l'échange final est invisible
       document.documentElement.classList.remove('bp-in');
-      // départ immédiat, avec une courbe qui démarre franchement : pas de temps mort après le chargement
       const D = 820, E = 'cubic-bezier(.4,0,.15,1)';
-      // il rétrécit jusqu'à sa place dans l'en-tête
-      fly.animate([{ transform: tf(from), width: from.w + 'px', height: from.h + 'px' }, { transform: tf(to, -1.2), width: to.w + 'px', height: to.h + 'px' }], { duration: D, easing: E, fill: 'both' });
-      // le fond se resserre un peu en dedans de l'image : l'image est penchée, sinon ses coins dépasseraient puis disparaîtraient d'un coup
-      const inner = { x: to.x + 14, y: to.y + 14, w: to.w - 28, h: to.h - 28 };
-      o.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)', opacity: 1 }, { clipPath: clipFor(inner), opacity: 1, offset: .8 }, { clipPath: clipFor(inner), opacity: 0 }], { duration: D, easing: E, fill: 'forwards' });
+      // la boîte prend tout de suite la taille finale ; seul transform change (même rendu au départ, plein écran)
+      const shadow = getComputedStyle(fig).boxShadow;
+      Object.assign(fly.style, { width: to.w + 'px', height: to.h + 'px', transform: fit(from, to), boxShadow: shadow, willChange: 'transform' });
+      // il rétrécit jusqu'à sa place dans l'en-tête : à la fin, exactement la même transformation que l'image de la page
+      const anim = fly.animate([{ transform: fit(from, to) }, { transform: fit(to, to, -1.2) }], { duration: D, easing: E, fill: 'both' });
+      // la feuille de fond s'efface pendant le repli, la page apparaît derrière
+      o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: D * .55, delay: D * .1, easing: 'ease-in', fill: 'forwards' });
       // le texte de l'en-tête arrive juste après
       document.querySelectorAll('.ph > div > *').forEach((el, i) =>
         el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 400 + i * 80, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }));
-      // à l'atterrissage : l'ombre de la vraie image arrive en douceur, puis on passe de l'une à l'autre sans saut
-      const shadow = getComputedStyle(fig).boxShadow;
-      fly.animate([{ boxShadow: shadow }], { duration: 300, delay: D - 330, fill: 'forwards' });
-      setTimeout(() => {
+      // à l'arrivée, échange dans la même image : l'image de la page réapparaît, la copie disparaît
+      anim.finished.then(() => {
         const now = rectOf(fig);
         fig.style.visibility = '';
-        const moved = Math.abs(now.x - to.x) + Math.abs(now.y - to.y) > 1;
-        // même place, même ombre : on échange les deux dans la même image, sans fondu (un fondu montrait deux cartes superposées)
-        if (moved) fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(() => fly.remove());
-        else fly.remove();
         o.remove();
-      }, D + 40);
+        if (Math.abs(now.x - to.x) + Math.abs(now.y - to.y) > 1) fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }).finished.then(() => fly.remove());
+        else fly.remove();
+      });
     };
     if (fig.complete) go(); else { fig.addEventListener('load', go, { once: true }); fig.addEventListener('error', go, { once: true }); }
   }
