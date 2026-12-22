@@ -383,44 +383,41 @@ body[class^="t-"] .see a{text-decoration-color:var(--acc)}
   .radar .labs text{font-size:19px}
 }
 
-/* ===================== Cloud : le trajet jusqu'au cloud (ligne de métro) ===================== */
-.metro-wrap{padding:10vh var(--pad) 8vh;border-top:1px solid var(--hair)}
-.metro{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr) 130px;align-items:start;margin-top:7vh;padding-bottom:230px}
-.m-end{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;font-family:var(--display);font-variation-settings:"wdth" 74;font-weight:650;font-size:15px;color:#10233d;position:relative;z-index:1}
-.m-end svg{width:64px;height:64px;fill:none;stroke:#10233d;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;background:#e4eaf2}
+/* ===================== Cloud : le trajet jusqu'au cloud (tout est lisible d'emblée, le train suit le défilement) ===================== */
+.metro-wrap{padding:10vh var(--pad);border-top:1px solid var(--hair)}
+.metro{position:relative;display:grid;grid-template-columns:110px minmax(0,1fr) 110px;margin-top:6vh}
+.m-end{position:relative;z-index:1;align-self:center;justify-self:center;width:64px;height:64px}
+.m-end svg{display:block;width:64px;height:64px;fill:none;stroke:#10233d;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;background:#e4eaf2}
 .m-to svg{stroke:var(--acc)}
-.m-rail{position:absolute;left:65px;right:65px;top:30px;height:8px;margin-top:-4px;border-radius:99px;background:repeating-linear-gradient(90deg,#b9cbe3 0 14px,transparent 14px 22px)}
-.m-fill{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0) * 100%);border-radius:99px;background:var(--acc)}
-.m-train{position:absolute;top:50%;left:calc(var(--p,0) * 100%);width:34px;height:18px;margin:-9px 0 0 -17px;border-radius:9px;background:#10233d;box-shadow:0 0 0 4px #e4eaf2;opacity:0;transition:opacity .3s}
-.m-train::after{content:"";position:absolute;right:5px;top:5px;width:8px;height:8px;border-radius:50%;background:#ffd36b}
-.metro.run .m-train{opacity:1}
+.m-end span{position:absolute;left:50%;transform:translateX(-50%);width:110px;text-align:center;font-family:var(--display);font-variation-settings:"wdth" 74;font-weight:650;font-size:15px;line-height:1.15;color:#10233d}
+.m-from span{top:100%;margin-top:8px}.m-to span{bottom:100%;margin-bottom:8px}
+.m-rail{position:absolute;left:87px;right:87px;top:50%;height:8px;margin-top:-4px;border-radius:99px;background:repeating-linear-gradient(90deg,#b9cbe3 0 14px,transparent 14px 22px)}
+.m-fill{position:absolute;inset:0;border-radius:99px;background:var(--acc);transform-origin:0 0;transform:scaleX(var(--p,1))}
+.m-train{position:absolute;z-index:2;top:50%;left:calc(var(--p,1) * 100%);width:46px;height:22px;margin:-11px 0 0 -23px;border-radius:7px 12px 12px 7px;background:#10233d;box-shadow:0 0 0 4px #e4eaf2}
+.m-train::before{content:"";position:absolute;left:7px;top:6px;width:20px;height:7px;background:repeating-linear-gradient(90deg,#dbe6f4 0 5px,transparent 5px 7.5px)}
+.m-train::after{content:"";position:absolute;right:5px;top:8px;width:6px;height:6px;border-radius:50%;background:#ffd36b}
 .m-line{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-.m-stop{all:unset;box-sizing:border-box;position:relative;z-index:1;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;padding-top:16px;text-align:center}
-.m-dot{width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid #10233d;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .25s,border-color .25s}
-.m-name{font-family:var(--display);font-variation-settings:"wdth" 70;font-weight:700;font-size:clamp(18px,1.5vw,23px);line-height:1;color:#10233d;transition:color .2s}
-.m-stop:hover .m-dot{transform:scale(1.2)}
-.m-stop:focus-visible{outline:2px solid var(--acc);outline-offset:6px;border-radius:8px}
-.m-stop[aria-expanded="true"] .m-dot{background:var(--acc);border-color:var(--acc);transform:scale(1.35);box-shadow:0 0 0 7px rgba(42,114,212,.2)}
-.m-stop[aria-expanded="true"] .m-name{color:var(--acc)}
-.m-line li.past .m-dot{border-color:var(--acc)}
-/* le détail de l'arrêt : une seule zone sous la ligne, avec une flèche vers l'arrêt */
-.m-desc{position:absolute;left:130px;right:130px;top:130px;background:#10233d;color:#dbe6f4;border-radius:18px;padding:28px 34px;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr);gap:10px 40px;align-items:baseline;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility 0s .3s}
-.m-desc::before{content:"";position:absolute;top:-10px;left:calc((var(--k) + .5) / 6 * 100%);margin-left:-11px;border:11px solid transparent;border-top:0;border-bottom:11px solid #10233d}
-.m-desc .m-kick{font-family:var(--display);font-variation-settings:"wdth" 66;font-weight:720;font-size:clamp(24px,2.2vw,34px);line-height:1.05;color:#fff}
-.m-desc p:last-child{font-size:18px;line-height:1.55;max-width:38em}
-.m-line li.on .m-desc{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s}
-.m-line li{--k:0}
+.m-line li{display:grid;grid-template-rows:1fr 76px 1fr;justify-items:center}
+.m-dot{grid-row:2;align-self:center;position:relative;z-index:1;width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid #10233d;transition:background .3s,border-color .3s}
+.m-line li.past .m-dot{background:var(--acc);border-color:var(--acc)}
+/* un texte au-dessus, un texte en dessous : chacun dispose de presque deux colonnes */
+.m-txt{width:178%;margin:0 -39%}
+.m-line li:nth-child(odd) .m-txt{grid-row:1;align-self:end}
+.m-line li:nth-child(even) .m-txt{grid-row:3}
+.m-txt h3{font-family:var(--display);font-variation-settings:"wdth" 66;font-weight:720;font-size:clamp(24px,2vw,31px);line-height:1;color:#10233d;margin-bottom:8px;transition:color .3s}
+.m-line li.past h3{color:var(--acc)}
+.m-txt p{font-size:16.5px;line-height:1.5;color:var(--ink)}
 @media (max-width:900px){
-  .metro{grid-template-columns:1fr;padding-bottom:0}
-  .m-end{flex-direction:row;justify-content:flex-start;text-align:left}.m-end svg{width:44px;height:44px}
-  .m-rail{left:21px;right:auto;top:60px;bottom:60px;width:6px;height:auto;margin:0;background:repeating-linear-gradient(180deg,#b9cbe3 0 12px,transparent 12px 20px)}
-  .m-fill{width:auto;right:0;height:calc(var(--p,0) * 100%)}
+  .metro{grid-template-columns:1fr}
+  .m-end{justify-self:start;width:44px;height:44px}.m-end svg{width:44px;height:44px}
+  .m-end span{left:60px;top:50%;bottom:auto;margin:0;transform:translateY(-50%);width:auto;white-space:nowrap}
+  .m-rail{left:19px;right:auto;top:48px;bottom:48px;width:6px;height:auto;margin:0;background:repeating-linear-gradient(180deg,#b9cbe3 0 12px,transparent 12px 20px)}
+  .m-fill{transform:scaleY(var(--p,1))}
   .m-train{display:none}
-  .m-line{grid-template-columns:1fr;margin:18px 0;gap:8px}
-  .m-stop{flex-direction:row;padding:10px 0 10px 8px;gap:18px;text-align:left}
-  .m-desc{position:static;margin:4px 0 14px 52px;grid-template-columns:1fr;display:none;padding:20px 22px;opacity:1;visibility:visible;transform:none}
-  .m-desc::before{left:26px}
-  .m-line li.on .m-desc{display:grid}
+  .m-line{grid-template-columns:1fr;gap:28px;margin:28px 0}
+  .m-line li{grid-template-columns:44px 1fr;grid-template-rows:auto;gap:0 16px;justify-items:start}
+  .m-dot{grid-row:1;grid-column:1;align-self:start;justify-self:center}
+  .m-line li:nth-child(n) .m-txt{grid-row:1;grid-column:2;align-self:start;width:auto;margin:0}
 }
 
 /* ===================== Cloud : Gantt, version « on joue le planning » ===================== */
@@ -450,4 +447,5 @@ body[class^="t-"] .see a{text-decoration-color:var(--acc)}
 .g-replay:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media (max-width:900px){.gchart{--lw:170px}}
 .gchart.in .g-ms:not(.hit)::before{opacity:0}.gchart.in .g-ms:not(.hit) i{transform:rotate(45deg) scale(0)}
-@media (min-width:901px){.metro{padding-bottom:180px}}
+.g-head+.g-scroll{margin-top:5vh}
+.gchart .g-row:not(.g-months):not(.g-mrow){min-height:52px}

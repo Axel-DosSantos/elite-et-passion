@@ -25,24 +25,23 @@
     cab.querySelectorAll('.eq[data-r]').forEach(e => { e.addEventListener('mouseenter', () => set(e.dataset.r)); e.addEventListener('mouseleave', () => set(null)); });
   }
 
-  // --- cloud : le trajet jusqu'au cloud, arrêt par arrêt
+  // --- cloud : le train avance avec le défilement, les arrêts dépassés se colorent (rien à cliquer)
   const metro = document.querySelector('.metro');
   if (metro) {
-    const lis = [...metro.querySelectorAll('.m-line li')], rail = metro.querySelector('.m-rail');
-    let auto = true, timer = 0;
-    const show = (i) => {
-      lis.forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('past', k < i);
-        li.querySelector('.m-stop').setAttribute('aria-expanded', String(k === i)); });
-      rail.style.setProperty('--p', ((i + .5) / lis.length).toFixed(3));
+    const rail = metro.querySelector('.m-rail'), stops = [...metro.querySelectorAll('.m-line li')].map(li => ({ li, dot: li.querySelector('.m-dot') }));
+    let queued = false;
+    const ride = () => {
+      queued = false;
+      const r = rail.getBoundingClientRect(), vert = r.height > r.width, vh = innerHeight;
+      let p = vert ? (vh * .6 - r.top) / r.height : (vh * .85 - r.top) / (vh * .5);
+      p = reduce ? 1 : Math.max(0, Math.min(1, p));
+      rail.style.setProperty('--p', p.toFixed(4));
+      stops.forEach(({ li, dot }) => { const d = dot.getBoundingClientRect();
+        const at = vert ? (d.top + d.height / 2 - r.top) / r.height : (d.left + d.width / 2 - r.left) / r.width;
+        li.classList.toggle('past', p >= at); });
     };
-    lis.forEach((li, i) => li.querySelector('.m-stop').addEventListener('click', () => { auto = false; clearTimeout(timer); metro.classList.remove('run'); show(i); }));
-    show(0);
-    // à l'arrivée à l'écran, le petit train fait le trajet une fois et s'arrête à chaque arrêt
-    const ride = (i) => { if (!auto) return; show(i); if (i < lis.length - 1) timer = setTimeout(() => ride(i + 1), 1700); else setTimeout(() => metro.classList.remove('run'), 900); };
-    if (!reduce && innerWidth > 900) {
-      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); metro.classList.add('run'); timer = setTimeout(() => ride(0), 400); } }, { threshold: .45 });
-      io.observe(metro);
-    }
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(ride); } };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ride();
   }
 
   // --- cloud : on « joue » le planning, un curseur avance mois par mois et remplit les barres
