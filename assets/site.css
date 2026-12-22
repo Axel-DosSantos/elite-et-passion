@@ -449,3 +449,105 @@ body[class^="t-"] .see a{text-decoration-color:var(--acc)}
 .gchart.in .g-ms:not(.hit)::before{opacity:0}.gchart.in .g-ms:not(.hit) i{transform:rotate(45deg) scale(0)}
 .g-head+.g-scroll{margin-top:5vh}
 .gchart .g-row:not(.g-months):not(.g-mrow){min-height:52px}
+
+/* ===================== Section épinglée : l'écran reste en place tant que l'animation n'est pas finie ===================== */
+.pin.pinned{height:calc(100svh + var(--len,140) * 1svh);padding-top:0;padding-bottom:0}
+.pin.pinned>.pin-in{position:sticky;top:var(--hh,84px);height:calc(100svh - var(--hh,84px));display:flex;flex-direction:column;justify-content:center;overflow:clip}
+.metro-wrap.pinned .metro{margin-top:min(6vh,54px)}
+
+/* ===================== Cyber : la même attaque dans deux entreprises ===================== */
+.sim{padding:9vh var(--pad);border-top:1px solid var(--hair)}
+.sim-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px}
+.sim-head h2{font-size:clamp(34px,min(4.4vw,7.4vh),68px);line-height:.95}
+.sim-clock{font-family:var(--display);font-variation-settings:"wdth" 58;font-weight:780;font-size:clamp(38px,min(6.4vw,11vh),100px);line-height:.85;color:var(--acc);white-space:nowrap}
+.sim-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,70px);margin-top:min(4vh,36px)}
+.sim-side h3{font-family:var(--display);font-variation-settings:"wdth" 70;font-weight:700;font-size:clamp(18px,1.6vw,24px);line-height:1;margin-bottom:10px}
+.sim-side svg{display:block;width:100%;height:auto;max-height:44vh}
+.sim-side svg text{font-family:var(--text);font-style:italic;font-size:14px;fill:var(--graphite)}
+.rm{fill:#f6f7f8;transition:fill .5s}.rm.hit{fill:#f3cfc8}
+.wl{fill:none;stroke:var(--steel);stroke-width:4;stroke-linecap:square}
+.nd rect,.nd circle{fill:#fff;stroke:var(--steel);stroke-width:1.8;transition:fill .3s,stroke .3s}
+.nd path{fill:none;stroke:var(--steel);stroke-width:1.8;stroke-linecap:round}
+.nd .xx{stroke:#fff;stroke-width:3;opacity:0}
+.nd.bad rect{fill:var(--acc);stroke:var(--acc)}.nd.bad circle{opacity:0}.nd.bad path:not(.xx){opacity:0}.nd.bad .xx{opacity:1}
+.lk{stroke:var(--acc);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--l,0));opacity:.75}
+.iso{fill:none;stroke:var(--steel);stroke-width:11;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--l,0))}
+.sim-n{margin-top:12px;font-size:16px;color:var(--graphite)}
+.sim-n b{font-family:var(--display);font-variation-settings:"wdth" 66;font-weight:760;font-size:26px;color:var(--steel);margin-right:4px}
+.sim-a .sim-n b{color:var(--acc)}
+.cap{list-style:none;margin-top:6px;display:grid;gap:8px}
+.cap li{font-size:18px;line-height:1.45;max-width:32em}
+.sim.live .cap{gap:0}.sim.live .cap li{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.sim.live .cap li.on{opacity:1;visibility:visible;transition:opacity .3s}
+.sim.live .cap b{display:none}
+.sim:not(.live) .sim-clock,.sim:not(.live) .sim-n{display:none}
+.sim-note{margin-top:14px;font-style:italic;font-size:15px;color:var(--graphite)}
+
+.diff{padding:10vh var(--pad);background:var(--steel);color:#eef0f2}
+.diff h2{font-size:clamp(40px,4.4vw,68px)}
+.diff-l{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(20px,2.6vw,44px);margin-top:6vh}
+.diff-l h3{font-family:var(--display);font-variation-settings:"wdth" 62;font-weight:760;font-size:clamp(28px,2.7vw,42px);line-height:1;color:#f0745f;margin-bottom:18px}
+.diff-l p{font-size:17px;line-height:1.5;color:#c4c9d0}.diff-l p+p{margin-top:14px}
+.diff-l b{display:block;color:#fff;font-weight:600}
+
+/* le mail piégé, annoté au stylo rouge */
+.mail-wrap{padding:11vh var(--pad)}
+.mail-head h2{font-size:clamp(40px,4.4vw,68px)}.mail-head p{margin-top:14px;color:var(--graphite);max-width:34em}
+.mail-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);margin-top:6vh;align-items:center}
+.mail{background:#fff;padding:clamp(22px,2.8vw,44px);box-shadow:0 30px 60px -36px rgba(21,24,28,.5);transform:rotate(-1deg);font-size:18px}
+.mail dl{border-bottom:1px solid var(--hair);padding-bottom:18px;margin-bottom:22px;display:grid;gap:8px}
+.mail dl div{display:grid;grid-template-columns:64px 1fr}.mail dt{color:var(--graphite);font-style:italic}
+.mail p+p{margin-top:16px}.mail .pj{border-top:1px solid var(--hair);padding-top:18px;margin-top:24px}
+.mk{position:relative;display:inline-block;overflow-wrap:anywhere}
+.ring{position:absolute;left:-10px;top:-7px;width:calc(100% + 20px);height:calc(100% + 14px);overflow:visible;pointer-events:none;clip-path:inset(-10px 0 -10px 0)}
+.ring path{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mk i{position:absolute;right:-20px;top:-20px;width:23px;height:23px;border-radius:50%;background:var(--acc);color:#fff;font:700 14px/23px var(--display);text-align:center}
+.mail-notes{list-style:none;counter-reset:m;display:grid;gap:24px}
+.mail-notes li{counter-increment:m;position:relative;padding-left:48px;font-size:18px;line-height:1.5}
+.mail-notes li::before{content:counter(m);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font:700 17px/30px var(--display);text-align:center}
+.mail-notes b{display:block;font-family:var(--display);font-variation-settings:"wdth" 68;font-weight:700;font-size:23px;line-height:1.15}
+.mail-grid.wait .ring{clip-path:inset(-10px 100% -10px 0)}
+.mail-grid.wait .mk i,.mail-grid.wait .mail-notes li{opacity:0}
+.mail-grid.in .ring{clip-path:inset(-10px -10px -10px 0);transition:clip-path .55s cubic-bezier(.5,0,.3,1) calc(var(--n) * .7s - .4s)}
+.mail-grid.in .mk i{opacity:1;transition:opacity .2s calc(var(--n) * .7s)}
+.mail-grid.in .mail-notes li{opacity:1;transition:opacity .4s calc(var(--n) * .7s)}
+.mail-notes li:nth-child(1){--n:1}.mail-notes li:nth-child(2){--n:2}.mail-notes li:nth-child(3){--n:3}.mail-notes li:nth-child(4){--n:4}
+
+/* le rapport d'audit, tamponné ligne par ligne */
+body.t-cyber .audit-wrap{background:none}
+.sheet{background:#fff;margin-top:7vh;padding:clamp(20px,3vw,48px);box-shadow:0 30px 60px -36px rgba(21,24,28,.5);transform:rotate(.5deg)}
+.sheet .audit{min-width:0}.sheet .audit tbody tr:last-child td{border-bottom:0}
+.sheet .when{position:relative;width:230px}
+.stamp{display:inline-block;margin-left:18px;padding:3px 12px 5px;border:3px solid var(--acc);border-radius:5px;color:var(--acc);font-family:var(--display);font-variation-settings:"wdth" 74;font-weight:780;font-size:21px;line-height:1.1;transform:rotate(-8deg);opacity:.88}
+.sheet tr:nth-child(2) .stamp{transform:rotate(5deg)}.sheet tr:nth-child(3) .stamp{transform:rotate(-4deg)}
+.sheet.wait .stamp{opacity:0}
+.sheet.in .stamp{animation:stamp .32s cubic-bezier(.5,0,.9,.6) backwards}
+.sheet.in tr:nth-child(1) .stamp{animation-delay:.4s}.sheet.in tr:nth-child(2) .stamp{animation-delay:1s}.sheet.in tr:nth-child(3) .stamp{animation-delay:1.6s}
+@keyframes stamp{from{opacity:0;scale:2.6}}
+@media (max-width:900px){
+  .sim-duo{grid-template-columns:1fr;gap:16px}
+  .sim-side svg{max-height:23svh}
+  .sim-side h3{margin-bottom:6px}.sim-n{margin-top:4px;font-size:15px}.sim-n b{font-size:20px}
+  .cap li{font-size:16px;line-height:1.35}.sim-note{margin-top:8px;font-size:14px}
+  .diff-l{grid-template-columns:1fr 1fr}.mail-grid{grid-template-columns:1fr}
+  .sheet .audit,.sheet .audit tbody,.sheet .audit tr,.sheet .audit td{display:block;width:auto}
+  .sheet .audit thead{display:none}.sheet .audit td{border:0;padding:3px 0}
+  .sheet .audit tr{padding:18px 0;border-top:1px solid var(--hair)}
+  .sheet .audit td:first-child{width:auto;font-weight:600;color:var(--steel)}
+}
+@media (max-width:560px){.diff-l{grid-template-columns:1fr}.mail{font-size:17px}.mk i{right:-14px}}
+@media (prefers-reduced-motion:reduce){.sheet.in .stamp{animation:none}}
+.sim-head h2 span{white-space:nowrap}
+.sim.pinned .sim-side svg{max-height:min(48vh,calc(100svh - var(--hh,84px) - 300px))}
+.sim.pinned .sim-duo{margin-top:min(3vh,30px)}
+.mk{margin:0 5px}.ring{left:-15px;width:calc(100% + 30px);top:-8px;height:calc(100% + 15px)}
+@media (max-width:900px){
+  .sheet .audit caption{display:block}
+  .sim.pinned .sim-side svg{max-height:min(23svh,calc(50svh - 218px))}
+  .sim.pinned .sim-duo{gap:10px;margin-top:12px}
+  .sim.pinned .sim-head h2{font-size:28px}.sim.pinned .sim-clock{font-size:34px}
+  .sim.pinned .sim-note{margin-top:4px}
+}
+.mail p{line-height:1.95}.mail p+p{margin-top:10px}.mk{margin:0 3px 0 6px}
+.mk i{top:-13px;right:-25px;width:20px;height:20px;font-size:12px;line-height:20px}
+@media (max-width:560px){.sim-head h2 span{display:block}.mk i{right:-18px}}
