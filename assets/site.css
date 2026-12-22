@@ -584,3 +584,4 @@ body.t-cloud .split .now{color:#a9cdfb}body.t-cloud .split .was{color:#9fb0c6}
   .split .was,.split .now{font-size:28px}
 }
 @media (min-width:901px) and (max-width:1500px){.cost-l .grid text{font-size:16px}.cost-l .ann{font-size:18px}}
+.cost-l .pts text:last-child{transform:translateY(-14px)}
