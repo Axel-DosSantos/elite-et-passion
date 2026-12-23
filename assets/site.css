@@ -649,3 +649,4 @@ body.t-infra{--acc:#a04a08}
 }
 .sim.live .cap li{min-height:2.16em}
 @media (max-width:900px){.sim.live .cap li{min-height:2.24em}}
+@media (min-width:901px){.case-split{grid-template-areas:"h p" "c p" "q q"}}
