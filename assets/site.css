@@ -585,3 +585,26 @@ body.t-cloud .split .now{color:#a9cdfb}body.t-cloud .split .was{color:#9fb0c6}
 }
 @media (min-width:901px) and (max-width:1500px){.cost-l .grid text{font-size:16px}.cost-l .ann{font-size:18px}}
 .cost-l .pts text:last-child{transform:translateY(-14px)}
+
+/* trajet, version compacte : la ligne en haut, un seul arrêt affiché à la fois, jamais coupé */
+.metro-wrap.pinned.compact .metro{grid-template-columns:44px minmax(0,1fr) 44px;margin-top:clamp(18px,5vh,48px);padding-bottom:210px}
+.compact .m-end,.compact .m-end svg{width:44px;height:44px}
+.compact .m-end{justify-self:auto}
+.compact .m-end span{top:100%;bottom:auto;left:0;margin:6px 0 0;transform:none;width:80px;text-align:left;white-space:normal;font-size:13px}
+
+.compact .metro,.compact .m-line{position:relative}
+.compact .m-to span{left:auto;right:0;text-align:right}
+.compact .m-rail{left:46px;right:46px;top:22px;bottom:auto;width:auto;height:8px;margin-top:-4px;background:repeating-linear-gradient(90deg,#b9cbe3 0 10px,transparent 10px 16px)}
+.compact .m-fill{transform:scaleX(var(--p,1))}
+.compact .m-train{display:block}
+.metro-wrap.compact .m-line{grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0}
+.metro-wrap.compact .m-line li{display:grid;grid-template-columns:1fr;grid-template-rows:44px;justify-items:center;gap:0}
+.metro-wrap.compact .m-dot{align-self:center;width:22px;height:22px;border-width:4px}
+.metro-wrap.pinned.compact .m-line li:nth-child(n) .m-txt{position:absolute;left:-44px;right:-44px;top:100px;width:auto;margin:0;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .22s,transform .22s,visibility 0s .22s}
+.metro-wrap.pinned.compact .m-line li.cur:nth-child(n) .m-txt{opacity:1;visibility:visible;transform:none;transition:opacity .3s .12s,transform .3s .12s}
+.compact .m-txt h3{font-size:clamp(28px,4vw,40px)}
+.compact .m-txt p{font-size:18px;max-width:38em}
+@media (min-width:600px){.metro-wrap.pinned.compact .metro{padding-bottom:160px}}
+@media (max-height:520px){.metro-wrap.compact .g-head p{display:none}.metro-wrap.compact .g-head h2{font-size:32px}}
+.metro-wrap.pinned.compact .m-line li:nth-child(n) .m-txt{grid-area:auto}
+.metro-wrap.compact .m-dot{grid-row:1;grid-column:1}

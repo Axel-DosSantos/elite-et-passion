@@ -11,15 +11,21 @@
 
   // section épinglée : elle reste à l'écran pendant que le défilement fait avancer l'animation de 0 à 1.
   // Si le contenu ne tient pas dans la hauteur (petit écran), pas d'épinglage : on utilise « free » à la place.
-  const pin = (sec, len, small, draw, free) => {
+  const pin = (sec, len, small, draw, free, compact) => {
     const box = sec.querySelector('.pin-in'), bar = document.querySelector('.top');
     let on = false, cur = 0, raf = 0, w = 0, h = 0;
     const lay = () => {
       w = innerWidth; h = innerHeight;
       sec.style.setProperty('--hh', (bar ? bar.offsetHeight : 0) + 'px'); sec.style.setProperty('--len', len);
+      // on mesure tous les textes visibles, pas seulement les blocs : rien ne doit dépasser
+      const fits = () => { const r = box.getBoundingClientRect(); let top = 1e9, bot = -1e9;
+        box.querySelectorAll('*').forEach(e => { const q = e.getBoundingClientRect(); if (q.height) { top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } });
+        return bot - top <= box.clientHeight - 20 && top >= r.top && bot <= r.bottom; };
+      sec.classList.remove('compact');
       on = !reduce && (small || w > 900); sec.classList.toggle('pinned', on);
-      if (on) { const a = box.firstElementChild.getBoundingClientRect(), z = box.lastElementChild.getBoundingClientRect();
-        if (z.bottom - a.top > box.clientHeight - 24) { on = false; sec.classList.remove('pinned'); } }
+      if (on && !fits()) { on = false; sec.classList.remove('pinned'); }
+      // version compacte (si la section en a une) quand la version complète ne tient pas dans l'écran
+      if (!on && !reduce && compact) { on = true; sec.classList.add('pinned', 'compact'); if (!fits()) { on = false; sec.classList.remove('pinned', 'compact'); } }
     };
     const goal = () => {
       if (reduce) return 1;
@@ -31,7 +37,7 @@
     const ask = () => { if (!raf) raf = requestAnimationFrame(tick); };
     lay(); cur = goal(); draw(cur);
     addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', () => { if (innerWidth !== w || Math.abs(innerHeight - h) > 120) lay(); ask(); });
+    addEventListener('resize', () => { if (innerWidth !== w || Math.abs(innerHeight - h) > (matchMedia('(pointer: coarse)').matches ? 120 : 0)) lay(); ask(); });
     if (document.fonts) document.fonts.ready.then(() => { lay(); ask(); });
     return ask;
   };
@@ -61,8 +67,10 @@
       rail.style.setProperty('--p', p.toFixed(4));
       stops.forEach(({ li, dot }) => { const d = dot.getBoundingClientRect();
         li.classList.toggle('past', p >= (vert ? (d.top + d.height / 2 - r.top) / r.height : (d.left + d.width / 2 - r.left) / r.width)); });
+      const at = Math.max(0, stops.filter(({ li }) => li.classList.contains('past')).length - 1);
+      stops.forEach(({ li }, i) => li.classList.toggle('cur', i === at));
     }, () => { const r = rail.getBoundingClientRect(), vert = r.height > r.width;
-      return Math.max(0, Math.min(1, vert ? (innerHeight * .6 - r.top) / r.height : (innerHeight * .85 - r.top) / (innerHeight * .5))); });
+      return Math.max(0, Math.min(1, vert ? (innerHeight * .6 - r.top) / r.height : (innerHeight * .85 - r.top) / (innerHeight * .5))); }, true);
   }
 
   // --- cloud : on « joue » le planning, un curseur avance mois par mois et remplit les barres
