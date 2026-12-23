@@ -608,3 +608,44 @@ body.t-cloud .split .now{color:#a9cdfb}body.t-cloud .split .was{color:#9fb0c6}
 @media (max-height:520px){.metro-wrap.compact .g-head p{display:none}.metro-wrap.compact .g-head h2{font-size:32px}}
 .metro-wrap.pinned.compact .m-line li:nth-child(n) .m-txt{grid-area:auto}
 .metro-wrap.compact .m-dot{grid-row:1;grid-column:1}
+
+/* ===================== Textes à lire : remis en avant (taille, contraste, place) ===================== */
+body.t-infra{--acc:#a04a08}
+/* cyber : la phrase qui raconte l'attaque passe au-dessus du plan, en grand */
+.sim-side h3{font-size:18px;color:var(--graphite);margin-bottom:6px}
+.cap{margin:0 0 14px}
+.cap li{font-family:var(--display);font-variation-settings:"wdth" 66;font-weight:720;font-size:clamp(23px,min(2.1vw,3.9vh),36px);line-height:1.08;max-width:22em;text-wrap:balance}
+.sim-a .cap li{color:var(--acc)}
+.sim.live .cap li{transform:translateY(10px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.sim.live .cap li.on{transform:none;transition:opacity .35s .1s,transform .35s .1s}
+.sim-n{font-size:18px;color:var(--ink)}.sim-n b{font-size:34px;line-height:1}
+.sim.pinned .sim-side svg{max-height:min(46vh,calc(100svh - var(--hh,84px) - 345px))}
+.diff-l p{font-size:18.5px;color:#dfe2e6}
+.diff-l b{font-size:20px}
+/* introductions des sections */
+.g-head p,.rack-head p,.mail-head p,.blk .side p,.rd-note,.cta p{color:var(--ink);font-size:clamp(19px,1.5vw,22px);line-height:1.5}
+.cta .see{font-size:18px}
+/* infrastructures */
+.nomen{font-size:18px}.nomen thead th{font-size:16px;color:var(--ink)}
+.cote p{font-size:18px}
+.c-lab{font-size:17px;color:var(--ink)}.c-jal th{font-size:19px}.c-jal td{font-size:19px}
+.eq-n{font-size:14px}
+.elev figcaption{color:var(--ink);font-size:16px}
+/* cloud */
+.m-txt p{font-size:17.5px;line-height:1.45}
+.m-end span{font-size:16px}
+.g-lab b{font-size:18px}.g-months span{font-size:16px;color:#4d5f78}.g-ms span{font-size:16px}
+.tag-was,.tag-now{font-size:17px;color:#d3e2f6}
+.cost-fig figcaption,.case-split .case-sub{color:#d3e2f6}
+.cost-fig figcaption{font-size:17px}
+/* cyber : tableau */
+.audit{font-size:18px}.audit th{color:var(--ink);font-size:16px}
+/* fiche */
+.crumbs a,.crumbs li{color:var(--ink)}
+@media (max-width:900px){
+  .cap li{font-size:21px;line-height:1.12}.cap{margin-bottom:8px}.sim-side h3{font-size:16px;margin-bottom:3px}
+  .sim-n{font-size:15px}.sim-n b{font-size:22px}
+  .sim.pinned .sim-side svg{max-height:min(23svh,calc(50svh - 218px))}
+}
+.sim.live .cap li{min-height:2.16em}
+@media (max-width:900px){.sim.live .cap li{min-height:2.24em}}
