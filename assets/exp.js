@@ -5,7 +5,7 @@
   const reveal = (el, cb) => {
     if (!el) return;
     if (reduce || !('IntersectionObserver' in window)) { el.classList.add('in'); cb && cb(); return; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('in'); cb && cb(); io.disconnect(); } }, { threshold: .3 });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('in'); cb && cb(); io.disconnect(); } }, { threshold: .12, rootMargin: '0px 0px -10% 0px' });
     io.observe(el);
   };
 
@@ -19,7 +19,7 @@
       sec.style.setProperty('--hh', (bar ? bar.offsetHeight : 0) + 'px'); sec.style.setProperty('--len', len);
       // on mesure tous les textes visibles, pas seulement les blocs : rien ne doit dépasser
       const fits = () => { const r = box.getBoundingClientRect(); let top = 1e9, bot = -1e9;
-        box.querySelectorAll('*').forEach(e => { const q = e.getBoundingClientRect(); if (q.height) { top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } });
+        box.querySelectorAll('*').forEach(e => { if (e.ownerSVGElement) return; const q = e.getBoundingClientRect(); if (q.height) { top = Math.min(top, q.top); bot = Math.max(bot, q.bottom); } });
         return bot - top <= box.clientHeight - 20 && top >= r.top && bot <= r.bottom; };
       sec.classList.remove('compact');
       on = !reduce && (small || w > 900); sec.classList.toggle('pinned', on);
@@ -58,6 +58,25 @@
     cab.querySelectorAll('.eq[data-r]').forEach(e => { e.addEventListener('mouseenter', () => set(e.dataset.r)); e.addEventListener('mouseleave', () => set(null)); });
   }
 
+  // --- infrastructures : la mission se déroule sur la baie, au fil du défilement
+  const ch = document.querySelector('.chant');
+  if (ch && !reduce) {
+    ch.classList.add('live');
+    const two = (v) => v.split(',').map(Number), rp = (p, r) => { const x = Math.max(0, Math.min(1, (p - r[0]) / (r[1] - r[0]))); return x * x * (3 - 2 * x); };
+    const els = [...ch.querySelectorAll('[data-i],[data-o]')].map(e => ({ e, line: e.hasAttribute('pathLength'), i: e.dataset.i && two(e.dataset.i), o: e.dataset.o && two(e.dataset.o),
+      f: two(e.dataset.f || '0,0'), g: two(e.dataset.g || '0,0') }));
+    const lis = [...ch.querySelectorAll('.ch-l li')], at = lis.map(li => +li.dataset.at);
+    const draw = (p) => {
+      els.forEach(({ e, line, i, o, f, g }) => { const a = i ? rp(p, i) : 1, z = o ? rp(p, o) : 0;
+        if (line) e.style.strokeDashoffset = 1 - a; else e.setAttribute('transform', `translate(${f[0] * (1 - a) + g[0] * z} ${f[1] * (1 - a) + g[1] * z})`);
+        e.style.opacity = line ? (a ? 1 - z : 0) : Math.min(a * 1.6, 1) * (1 - z); });
+      let k = 0; at.forEach((t, n) => { if (p >= t) k = n; }); lis.forEach((li, n) => li.classList.toggle('on', n === k));
+    };
+    let c0 = 0; const ask = pin(ch, 240, true, draw, () => c0 ? Math.min(1, (performance.now() - c0) / 14000) : 0);
+    new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); c0 = performance.now();
+      const id = setInterval(() => { ask(); if (performance.now() - c0 > 15000) clearInterval(id); }, 60); }, { threshold: .3 }).observe(ch.querySelector('.ch-vis'));
+  }
+
   // --- cloud : le train avance avec le défilement, la page ne continue qu'une fois arrivé
   const metro = document.querySelector('.metro');
   if (metro) {
@@ -73,30 +92,17 @@
       return Math.max(0, Math.min(1, vert ? (innerHeight * .6 - r.top) / r.height : (innerHeight * .85 - r.top) / (innerHeight * .5))); }, true);
   }
 
-  // --- cloud : on « joue » le planning, un curseur avance mois par mois et remplit les barres
+  // --- cloud : les barres du planning arrivent l'une après l'autre, le tout en moins de 300 ms
   const g = document.querySelector('.gchart');
   if (g) {
     const fit = () => { const rows = g.querySelectorAll('.g-row:not(.g-months):not(.g-mrow)'); if (!rows.length) return;
       const top = rows[0].getBoundingClientRect().top, bot = rows[rows.length - 1].getBoundingClientRect().bottom; g.style.setProperty('--rows-h', (bot - top) + 'px'); };
     fit(); addEventListener('resize', fit);
-    const bars = [...g.querySelectorAll('.g-bar')].map(el => ({ el, a: +el.style.getPropertyValue('--a'), b: +el.style.getPropertyValue('--b') }));
-    const ms = [...g.querySelectorAll('.g-ms')].map(el => ({ el, a: +el.style.getPropertyValue('--a') }));
-    const months = [...g.querySelectorAll('.g-months span')], now = g.querySelector('.g-now'), lab = now.querySelector('span');
-    const frame = (t) => {
-      g.style.setProperty('--t', t.toFixed(3));
-      bars.forEach(({ el, a, b }) => el.style.setProperty('--f', Math.max(0, Math.min(1, (t - a) / (b - a))).toFixed(3)));
-      ms.forEach(({ el, a }) => el.classList.toggle('hit', t >= a - .001));
-      const m = Math.min(5, Math.floor(t)); months.forEach((s, k) => s.classList.toggle('on', k === m && t < 6));
-      lab.textContent = 'Mois ' + (m + 1);
-    };
-    let raf = 0;
-    const play = () => {
-      cancelAnimationFrame(raf); g.classList.add('play'); const t0 = performance.now(), D = 5200;
-      const step = (ts) => { const p = Math.min(1, (ts - t0) / D), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        frame(e * 6); if (p < 1) raf = requestAnimationFrame(step); else setTimeout(() => g.classList.remove('play'), 700); };
-      raf = requestAnimationFrame(step);
-    };
-    if (reduce) frame(6); else { frame(0); reveal(g, play); }
+    const bars = [...g.querySelectorAll('.g-bar')], ms = [...g.querySelectorAll('.g-ms')], D = 260;
+    const frame = (p) => { bars.forEach((el, i) => el.style.setProperty('--f', Math.max(0, Math.min(1, p * bars.length - i)).toFixed(3))); if (p >= 1) ms.forEach(el => el.classList.add('hit')); };
+    if (reduce) frame(1); else { frame(0);
+      new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); const t0 = performance.now();
+        const step = (t) => { const p = Math.max(0, Math.min(1, (t - t0) / D)); frame(p); if (p < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, { threshold: .45 }).observe(g); }
   }
   reveal(document.querySelector('.cost-fig'));
 
@@ -132,7 +138,10 @@
       const id = setInterval(() => { ask(); if (performance.now() - t0 > 15000) clearInterval(id); }, 60); }, { threshold: .3 }).observe(sim.querySelector('.sim-duo'));
   }
   // le mail annoté et les tampons attendent d'être à l'écran
-  ['.mail-grid', '.sheet'].forEach(q => { const el = document.querySelector(q); if (el && !reduce) { el.classList.add('wait'); reveal(el, () => el.classList.remove('wait')); } });
+['.mail-grid', '.fil-l'].forEach(q => { const el = document.querySelector(q); if (el && !reduce) { el.classList.add('wait'); reveal(el, () => el.classList.remove('wait')); } });
+  // chaque ligne du rapport est tamponnée dès qu'on la voit
+  if (!reduce) document.querySelectorAll('.sheet tbody tr').forEach(tr => { tr.classList.add('wait');
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); tr.classList.replace('wait', 'in'); } }, { threshold: .5 }).observe(tr); });
 
   // --- cybersécurité : le radar passe du niveau mesuré à l'audit au niveau six mois après
   const rd = document.querySelector('.radar'), data = document.getElementById('rd-data');
@@ -152,6 +161,6 @@
     };
     btns.forEach(b => b.addEventListener('click', () => go(+b.dataset.k)));
     // à l'arrivée à l'écran, on montre le progrès tout seul
-    reveal(rd.closest('.radar-grid'), () => setTimeout(() => go(1), 500));
+    reveal(rd.closest('.radar-grid'), () => setTimeout(() => go(1), 250));
   }
 })();
